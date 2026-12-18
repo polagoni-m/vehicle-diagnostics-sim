@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'LIN schedule, sleep and wakeup'
+level: '6.2'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  The BMS LIN master shall run a schedule table that polls the coolant pump slave; a go-to-sleep command (0x3C, first byte 0x00) shall put the cluster to sleep without raising communication DTCs, and a wakeup shall resume the schedule; node configuration ReadByIdentifier (0xB2, id 0) shall return the slave's supplier and function IDs.

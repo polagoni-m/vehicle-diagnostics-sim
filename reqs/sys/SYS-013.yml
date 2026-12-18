@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Write data by identifier'
+level: '2.5'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  Service 0x2E shall only write writable DIDs in the extended session with the required security level unlocked: default session gives NRC 0x7F, locked security NRC 0x33, read-only or unknown DID NRC 0x31, wrong length NRC 0x13; a written value shall be read back by 0x22 and change ECU behaviour where the DID is a limit.

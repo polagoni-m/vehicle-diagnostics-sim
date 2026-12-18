@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'DoIP vehicle identification'
+level: '4.1'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  The DoIP entity shall answer UDP vehicle identification requests (plain, by EID, by VIN) with VIN, logical address, EID and GID, and shall stay silent for a non-matching EID or VIN.

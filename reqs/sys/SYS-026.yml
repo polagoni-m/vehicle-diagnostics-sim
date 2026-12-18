@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'DoIP diagnostic message acknowledgement'
+level: '4.3'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  Every routed diagnostic message shall be acknowledged with 0x8002 before the response; an unknown target address shall get diagnostic NACK 0x03; a wrong protocol version pattern gets generic NACK 0x00, an unknown payload type 0x01 and an invalid payload length 0x04.

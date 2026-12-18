@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'J1939 identifiers'
+level: '8.1'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  The J1939 codec shall build and decode 29-bit identifiers (priority, PDU1/PDU2 PGN, destination and source address) and decode SPN values with scale and offset.

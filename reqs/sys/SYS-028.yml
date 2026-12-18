@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Gateway routing'
+level: '4.5'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  The gateway shall route DoIP diagnostic messages addressed to the BMS (0x1001) and inverter (0x1002) onto CAN ISO-TP, forward every response including 0x78, handle its own address 0x1000 locally and set its lost-communication DTC when a CAN ECU does not answer.

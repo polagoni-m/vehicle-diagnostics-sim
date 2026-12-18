@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Pending and confirmed DTC'
+level: '1.3'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  The first qualified failure in an operation cycle shall set pendingDTC; confirmedDTC shall be set once the DTC has failed in its configured number of operation cycles (confirmation threshold).

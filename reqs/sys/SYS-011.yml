@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Security access'
+level: '2.3'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  Service 0x27 shall implement seed/key level 0x01 with a documented demo key algorithm: a wrong key returns NRC 0x35, sendKey without a seed returns NRC 0x24, the third consecutive wrong key returns NRC 0x36 and starts a delay during which requestSeed returns NRC 0x37; an already unlocked level returns a zero seed.

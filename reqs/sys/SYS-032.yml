@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'XCP DAQ'
+level: '5.4'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  The slave shall support dynamic DAQ configuration (FREE/ALLOC_DAQ, ALLOC_ODT, ALLOC_ODT_ENTRY, SET_DAQ_PTR, WRITE_DAQ, SET_DAQ_LIST_MODE, START_STOP_DAQ_LIST, START_STOP_SYNCH) and send timestamped DTOs on event channels of 10 ms and 100 ms; the measured mean period shall be within 10 % of nominal.

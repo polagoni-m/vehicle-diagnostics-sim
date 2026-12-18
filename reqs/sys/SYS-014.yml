@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'ReadDTCInformation count and list'
+level: '2.6'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  Service 0x19 sub-functions 0x01 (number of DTCs by status mask, format 0x01) and 0x02 (DTCs by status mask) shall report DTCs whose status ANDed with the mask is non-zero.

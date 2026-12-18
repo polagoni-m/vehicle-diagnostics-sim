@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Control DTC setting'
+level: '2.13'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  Service 0x85 sub-function 0x02 (off) shall freeze DTC status updates while faults are injected and sub-function 0x01 (on) shall resume them; the service requires the extended session.

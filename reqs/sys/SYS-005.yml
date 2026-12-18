@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Warning indicator healing'
+level: '1.5'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  warningIndicatorRequested shall be set with confirmation for DTCs configured to request it and cleared after the configured number of fault-free operation cycles (healing).

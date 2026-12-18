@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Snapshot records'
+level: '1.6'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  On a testFailed rising edge the ECU shall store the DTC's configured snapshot DIDs: record 0x01 holds the first occurrence and is never overwritten until clear, record 0x02 holds the most recent occurrence.

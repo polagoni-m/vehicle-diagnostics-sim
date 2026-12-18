@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Inverter monitors'
+level: '7.2'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  The inverter shall monitor motor over-temperature (limit from calibration), phase over-current and the BMS status frame on the powertrain CAN, and set the matching DTCs when the status frame is missing (bus timeout).

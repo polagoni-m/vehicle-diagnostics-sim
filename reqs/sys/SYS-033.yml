@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'LIN frame layer'
+level: '6.1'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  The LIN 2.x layer shall compute protected identifiers with parity bits P0/P1, reject PIDs with wrong parity, use the classic checksum for frames 0x3C/0x3D and the enhanced checksum for all other frames, and detect a corrupted checksum.

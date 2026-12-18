@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'ECU reset'
+level: '2.12'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  Service 0x11 hard reset (0x01) shall answer 0x51 0x01 and return the ECU to the default session with security locked.

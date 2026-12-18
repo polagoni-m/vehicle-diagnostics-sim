@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Routine control'
+level: '2.8'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  Service 0x31 shall start (0x01), stop (0x02) and request results (0x03) of the routines in the description, enforce their session and security preconditions (NRC 0x7F / 0x33), return NRC 0x24 for results before a start and NRC 0x31 for an unknown routine.

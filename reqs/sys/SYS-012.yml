@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Read data by identifier'
+level: '2.4'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  Service 0x22 shall return one or more DIDs from the diagnostic description in one response; an unknown DID returns NRC 0x31 and an odd request length returns NRC 0x13.

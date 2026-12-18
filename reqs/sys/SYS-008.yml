@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'Clear diagnostic information'
+level: '1.8'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  Service 0x14 shall clear all DTCs for group 0xFFFFFF or a single DTC by number and reply 0x54; an unknown group shall be rejected with NRC 0x31; a fault still present shall be detected again after clear.

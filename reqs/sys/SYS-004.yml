@@ -1,0 +1,10 @@
+active: true
+derived: false
+header: 'DTC aging'
+level: '1.4'
+links: []
+normative: true
+ref: ''
+reviewed: null
+text: |
+  A confirmed DTC shall be cleared (aged out) after its configured number of consecutive operation cycles that completed the test without failure; a failure in between shall restart the aging counter.

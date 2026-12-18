@@ -1,0 +1,176 @@
+# Minimal ODX-like diagnostic description for the simulated EV network.
+# One source of truth for the DID, DTC and routine tables used by the UDS servers,
+# the testers and the test cases. DTC numbers and SPNs are illustrative values chosen
+# for this simulation; they are not assignments from SAE J2012 / J1939-71.
+#
+# DID types: u8, u16, s16, u32, ascii (length), bytes (length), u16_array (count)
+# physical = raw * scale + offset
+
+network:
+  doip:
+    entity_logical_address: 0x1000
+    functional_address: 0xE400
+    vin: "VDSIM00000000E001"
+    eid: "02:00:00:00:10:00"
+    gid: "02:00:00:00:10:00"
+  can:
+    functional_request_id: 0x7DF
+    bitrate: 500000          # nominal, used only for computed bus-load figures
+  tester_logical_address: 0x0E80
+
+common_dids: &common_dids
+  - {id: 0xF190, name: vin, type: ascii, length: 17, access: read}
+  - {id: 0xF18C, name: ecu_serial_number, type: ascii, length: 10, access: read}
+  - {id: 0xF195, name: sw_version, type: ascii, length: 8, access: read}
+  - {id: 0xF186, name: active_session, type: u8, access: read}
+  - {id: 0xF199, name: programming_date, type: bytes, length: 4, access: readwrite,
+     write_security: 0x01}
+
+ecus:
+  gateway:
+    title: Central gateway
+    logical_address: 0x1000
+    can: {request_id: 0x7E0, response_id: 0x7E8}
+    dids: *common_dids
+    extra_dids:
+      - {id: 0x6001, name: routed_request_count, type: u32, access: read}
+    dtcs:
+      - code: 0xC10087
+        name: lost_comm_bms
+        description: Lost communication with BMS (no ISO-TP response)
+        debounce: {threshold: 1}
+        confirm_cycles: 1
+        aging_cycles: 3
+        healing_cycles: 1
+        warning_indicator: false
+        snapshot_dids: [0x6001]
+      - code: 0xC10187
+        name: lost_comm_inverter
+        description: Lost communication with inverter (no ISO-TP response)
+        debounce: {threshold: 1}
+        confirm_cycles: 1
+        aging_cycles: 3
+        healing_cycles: 1
+        warning_indicator: false
+        snapshot_dids: [0x6001]
+    routines: []
+
+  bms:
+    title: Battery management system
+    logical_address: 0x1001
+    can: {request_id: 0x7E1, response_id: 0x7E9}
+    dids: *common_dids
+    extra_dids:
+      - {id: 0x4001, name: pack_voltage, type: u16, scale: 0.1, unit: V, access: read}
+      - {id: 0x4002, name: soc, type: u8, scale: 0.5, unit: "%", access: read}
+      - {id: 0x4003, name: cell_voltages, type: u16_array, count: 16, scale: 0.001, unit: V, access: read}
+      - {id: 0x4004, name: cell_temperatures, type: u16_array, count: 16, scale: 0.1, offset: -40, unit: degC, access: read}
+      - {id: 0x4005, name: insulation_resistance, type: u16, scale: 1, unit: kOhm, access: read}
+      - {id: 0x4006, name: max_cell_temperature, type: u16, scale: 0.1, offset: -40, unit: degC, access: read}
+      - {id: 0x4007, name: coolant_pump_speed, type: u16, scale: 1, unit: rpm, access: read}
+      - {id: 0x4010, name: cell_overvoltage_limit, type: u16, scale: 0.001, unit: V, access: readwrite,
+         write_security: 0x01}
+    dtcs:
+      - code: 0x9A0117
+        name: cell_overvoltage
+        description: Cell voltage above limit
+        debounce: {threshold: 3}
+        confirm_cycles: 1
+        aging_cycles: 3
+        healing_cycles: 2
+        warning_indicator: true
+        snapshot_dids: [0x4001, 0x4002, 0x4006]
+      - code: 0x9A0116
+        name: cell_undervoltage
+        description: Cell voltage below limit
+        debounce: {threshold: 3}
+        confirm_cycles: 2
+        aging_cycles: 3
+        healing_cycles: 2
+        warning_indicator: true
+        snapshot_dids: [0x4001, 0x4002, 0x4006]
+      - code: 0x9A024B
+        name: cell_overtemperature
+        description: Cell temperature above limit
+        debounce: {threshold: 5}
+        confirm_cycles: 1
+        aging_cycles: 3
+        healing_cycles: 2
+        warning_indicator: true
+        snapshot_dids: [0x4001, 0x4006, 0x4007]
+      - code: 0x9A0311
+        name: insulation_fault
+        description: HV insulation resistance below limit
+        debounce: {threshold: 3}
+        confirm_cycles: 1
+        aging_cycles: 40
+        healing_cycles: 3
+        warning_indicator: true
+        snapshot_dids: [0x4001, 0x4005]
+      - code: 0x9A0400
+        name: coolant_pump_fault
+        description: Coolant pump (LIN slave) reports an internal fault
+        debounce: {threshold: 2}
+        confirm_cycles: 1
+        aging_cycles: 3
+        healing_cycles: 2
+        warning_indicator: false
+        snapshot_dids: [0x4006, 0x4007]
+      - code: 0xC23087
+        name: lin_pump_no_response
+        description: Coolant pump did not answer its LIN status frame
+        debounce: {threshold: 5}
+        confirm_cycles: 1
+        aging_cycles: 3
+        healing_cycles: 2
+        warning_indicator: false
+        snapshot_dids: [0x4006, 0x4007]
+    routines:
+      - {id: 0x0201, name: insulation_measurement, duration_ms: 300, session: 0x03, security: 0x00}
+      - {id: 0x0202, name: cell_balancing, duration_ms: 0, session: 0x03, security: 0x01}
+
+  inverter:
+    title: Traction inverter / motor controller
+    logical_address: 0x1002
+    can: {request_id: 0x7E2, response_id: 0x7EA}
+    dids: *common_dids
+    extra_dids:
+      - {id: 0x5001, name: motor_temperature, type: s16, scale: 0.1, unit: degC, access: read}
+      - {id: 0x5002, name: phase_currents, type: u16_array, count: 3, scale: 0.1, offset: -1000, unit: A, access: read}
+      - {id: 0x5003, name: dc_link_voltage, type: u16, scale: 0.1, unit: V, access: read}
+      - {id: 0x5004, name: motor_speed, type: s16, scale: 1, unit: rpm, access: read}
+      - {id: 0x5010, name: overtemp_limit, type: s16, scale: 0.1, unit: degC, access: readwrite,
+         write_security: 0x01}
+    dtcs:
+      - code: 0x9B014B
+        name: motor_overtemperature
+        description: Motor winding temperature above limit
+        debounce: {threshold: 5}
+        confirm_cycles: 1
+        aging_cycles: 3
+        healing_cycles: 2
+        warning_indicator: true
+        snapshot_dids: [0x5001, 0x5004, 0x5003]
+        j1939: {spn: 520200, fmi: 0}
+      - code: 0x9B0219
+        name: phase_overcurrent
+        description: Phase current above limit
+        debounce: {threshold: 1}
+        confirm_cycles: 1
+        aging_cycles: 3
+        healing_cycles: 2
+        warning_indicator: true
+        snapshot_dids: [0x5002, 0x5003, 0x5004]
+        j1939: {spn: 520201, fmi: 6}
+      - code: 0xC12287
+        name: lost_comm_bms
+        description: BMS status frame missing on the powertrain CAN
+        debounce: {threshold: 10}
+        confirm_cycles: 1
+        aging_cycles: 3
+        healing_cycles: 1
+        warning_indicator: false
+        snapshot_dids: [0x5003]
+        j1939: {spn: 520202, fmi: 9}
+    routines:
+      - {id: 0x0301, name: current_sensor_offset_calibration, duration_ms: 120, session: 0x03, security: 0x01}

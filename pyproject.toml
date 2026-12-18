@@ -1,0 +1,34 @@
+[project]
+name = "vehicle-diagnostics-sim"
+version = "0.1.0"
+description = "Software-simulated EV diagnostic network: UDS over ISO-TP/CAN and DoIP, XCP on Ethernet, LIN 2.x and J1939, with requirement-traced diagnostic test cases."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = ["python-can==4.6.1", "PyYAML==6.0.5"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.8", "doorstop==3.2", "pyxcp==0.31.0"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+markers = [
+    "req(*ids): requirement IDs (doorstop SYS-xxx) verified by this test case",
+]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

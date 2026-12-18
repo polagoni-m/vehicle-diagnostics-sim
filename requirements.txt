@@ -1,0 +1,6 @@
+python-can==4.6.1
+PyYAML==6.0.5
+pytest==9.2.0
+ruff==0.17.8
+doorstop==3.2
+pyxcp==0.31.0

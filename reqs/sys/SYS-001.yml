@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'DTC status byte'
-level: '1.1'
+header: |
+  DTC status byte
+level: 1.1
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: Ogl2m3tc83EysU_kvp2fv62NjhHNSBFVbWVAYjpNhvA=
 text: |
   Each ECU shall keep an ISO 14229-1 status byte for every configured DTC, report a status availability mask of 0xFF, and start every DTC at status 0x50 (testNotCompletedSinceLastClear and testNotCompletedThisOperationCycle) after power-up of an empty fault memory and after a clear.

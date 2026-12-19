@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'ISO-TP error handling'
-level: '3.2'
+header: |
+  ISO-TP error handling
+level: 3.2
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: 3riavnX28yiOziDGe1-rVYozcAZLjcYvDUp1IqKDOZk=
 text: |
   A consecutive frame with the wrong sequence number shall abort the reception without delivering data, a missing flow control shall abort the transmission after N_Bs and a missing consecutive frame shall abort the reception after N_Cr.

@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'ReadDTCInformation snapshot and extended data'
-level: '2.7'
+header: |
+  ReadDTCInformation snapshot and extended data
+level: 2.7
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: v-tqNwM1aDdm_w8XDLaf4kEKnPHiDrkELrEC-h2GKls=
 text: |
   Service 0x19 sub-functions 0x04 (snapshot record by DTC number) and 0x06 (extended data record by DTC number) shall return the stored records with their DID layout; an unknown DTC or record number returns NRC 0x31.

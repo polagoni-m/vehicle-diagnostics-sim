@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'BMS monitors'
-level: '7.1'
+header: |
+  BMS monitors
+level: 7.1
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: VwABigR3nLgwvE0nBeH75FQAaueTMKJn7D8SSF7ng7Y=
 text: |
   The BMS shall monitor cell over-voltage (limit from DID 0x4010), cell under-voltage, cell over-temperature and HV insulation resistance and set the matching DTCs with snapshot data.

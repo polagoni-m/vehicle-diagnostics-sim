@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'Response pending'
-level: '2.9'
+header: |
+  Response pending
+level: 2.9
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: Sy-JDExs8vujeSsKLHDeKl6DGOt90CfE2y0kfF7I1JY=
 text: |
   When a request needs longer than P2server the ECU shall send NRC 0x78 within P2server and the final response within P2*server; the tester shall extend its timeout to P2*client on 0x78.

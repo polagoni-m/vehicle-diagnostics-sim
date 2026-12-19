@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'DoIP alive check and inactivity'
-level: '4.4'
+header: |
+  DoIP alive check and inactivity
+level: 4.4
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: BQdpLwBXli4YYblManCyvcqo0CAinW-uXyJ655RfbyY=
 text: |
   When all TCP sockets are registered, a new routing activation shall trigger an alive check of the registered sockets; a socket that does not answer within the alive-check time shall be closed and its slot given to the new tester; a socket without routing activation shall be closed after the initial inactivity time.

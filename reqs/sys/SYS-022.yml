@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'ISO-TP segmentation'
-level: '3.1'
+header: |
+  ISO-TP segmentation
+level: 3.1
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: 9hK58rBNTC9CL8piJSjp1UQnsKRr9b1wO7a2UJyTe0E=
 text: |
   The ISO 15765-2 layer shall transfer single frames up to 7 bytes and multi-frame messages up to 4095 bytes with first frame, flow control (block size, STmin) and consecutive frames with a 4-bit sequence number.

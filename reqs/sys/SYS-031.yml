@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'XCP calibration download'
-level: '5.3'
+header: |
+  XCP calibration download
+level: 5.3
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: e8XtEqW6u5uTcTBrcgTr23opEFiQFYkY9CbWl8yx_gE=
 text: |
   DOWNLOAD into the calibration area shall change the inverter calibration (motor over-temperature limit), which shall then change when the motor over-temperature DTC is set; DOWNLOAD outside the calibration area shall return ERR_WRITE_PROTECTED.

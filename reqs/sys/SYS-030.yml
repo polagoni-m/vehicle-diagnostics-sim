@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'XCP measurement upload'
-level: '5.2'
+header: |
+  XCP measurement upload
+level: 5.2
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: bbH_2AnF3TD9SQFNJ25lyAOpv_4tubAZjsVkBboCRl8=
 text: |
   SHORT_UPLOAD and SET_MTA/UPLOAD shall return the inverter's live measurement memory; addresses outside the memory map shall return ERR_OUT_OF_RANGE.

@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'Tester present'
+header: |
+  Tester present
 level: '2.10'
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: GoqCnVGr08AEb1RaGZV4zRf9YMZ0e0KFIMh0BXfMAMc=
 text: |
   Service 0x3E sub-function 0x00 shall answer 0x7E 0x00 and sub-function 0x80 (suppressPosRspMsgIndicationBit) shall be accepted without a positive response.

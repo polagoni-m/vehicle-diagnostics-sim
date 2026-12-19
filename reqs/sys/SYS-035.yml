@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'LIN fault propagation'
-level: '6.3'
+header: |
+  LIN fault propagation
+level: 6.3
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: OgG6ZxgHQfoygbJrpWKOL_prLzTYLsnSn5OseCXBK1s=
 text: |
   A coolant pump internal fault flag and a missing pump response shall set the BMS DTCs coolant_pump_fault and lin_pump_no_response, readable by a tester over DoIP through the gateway.

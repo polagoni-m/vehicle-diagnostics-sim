@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'S3 session timeout'
-level: '2.2'
+header: |
+  S3 session timeout
+level: 2.2
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: eP0Jebqj7muwpxZbEGuBwRLNwGlELwtH1ETYDuak1A8=
 text: |
   A non-default session shall fall back to the default session and re-lock security access when no request is received for S3server; TesterPresent shall keep the session alive.

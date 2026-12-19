@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'Verification evidence'
-level: '9.1'
+header: |
+  Verification evidence
+level: 9.1
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: wsZ-MAGpWC5vaR7OOREuAwDTBhsBh-1GKeuQnaU2BcE=
 text: |
   The project shall generate a test report and a requirement-to-test trace matrix from each test run, fail CI if any requirement has no passing test or any test traces to no requirement, and check that the numbers in the README match the committed result files.

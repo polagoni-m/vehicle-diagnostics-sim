@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'J1939 DM1 and BAM'
-level: '8.2'
+header: |
+  J1939 DM1 and BAM
+level: 8.2
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: WC5bXOxsxDYOpnO3z4fUpAw0IfIYNy66ICH2pV5RGYw=
 text: |
   The inverter shall broadcast DM1 (PGN 65226) every 1 s with lamp status and its active DTCs as SPN/FMI/occurrence count; a DM1 longer than 8 bytes shall be sent with the BAM transport protocol (TP.CM/TP.DT) with 50-200 ms between TP.DT packets, and a receiver shall reassemble it.

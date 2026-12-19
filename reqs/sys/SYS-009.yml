@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'Diagnostic session control'
-level: '2.1'
+header: |
+  Diagnostic session control
+level: 2.1
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: lRUxN2EF7tOzj9mDNxOb9FX53aotkMoJjYnhS9ARMz0=
 text: |
   Service 0x10 shall switch between default (0x01), programming (0x02) and extended (0x03) sessions and return P2server_max in ms and P2*server_max in 10 ms units; programming session shall only be entered from the extended session (else NRC 0x7E).

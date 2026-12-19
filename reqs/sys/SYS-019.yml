@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'General negative responses'
-level: '2.11'
+header: |
+  General negative responses
+level: 2.11
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: P6pW1Faj6xKxPn7yr81IYQDt5E6UL02FGzrVQtfW_Vs=
 text: |
   Unsupported services shall return NRC 0x11, unsupported sub-functions NRC 0x12 and malformed lengths NRC 0x13; for functionally addressed requests NRCs 0x11, 0x12, 0x31, 0x7E and 0x7F shall be suppressed.

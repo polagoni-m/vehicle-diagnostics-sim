@@ -1,10 +1,11 @@
 active: true
 derived: false
-header: 'XCP connection'
-level: '5.1'
+header: |
+  XCP connection
+level: 5.1
 links: []
 normative: true
 ref: ''
-reviewed: null
+reviewed: O8LrzD7JdBLD50eGI5HDdIOvGYEJ7fvOeDb3QyP8ZNM=
 text: |
   The XCP-on-Ethernet (UDP) slave on the inverter shall answer CONNECT with its resource and size parameters, answer GET_STATUS and SYNCH (ERR_CMD_SYNCH), ignore commands other than CONNECT while disconnected, and reject unknown commands with ERR_CMD_UNKNOWN.

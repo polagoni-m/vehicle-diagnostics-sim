@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Validate requirements (doorstop)
+        run: doorstop
+      - name: Diagnostic test cases
+        run: pytest -q --vds-results ci-out/test_results.json
+      - name: Test report and requirement trace check
+        run: |
+          python tools/report.py --results ci-out/test_results.json --out-dir ci-out
+          python tools/trace_check.py --results ci-out/test_results.json --out-dir ci-out
+      - name: README numbers match committed results
+        run: python tools/render_readme.py --check
+      - name: Measurement and session tools smoke run
+        run: |
+          python tools/measure.py --quick --out ci-out/measurements.json > /dev/null
+          python tools/session_log.py --out-dir ci-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostic-test-report
+          path: ci-out/

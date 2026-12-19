@@ -30,7 +30,7 @@ ecus:
   gateway:
     title: Central gateway
     logical_address: 0x1000
-    can: {request_id: 0x7E0, response_id: 0x7E8}
+    can: {request_id: 0x7E0, response_id: 0x7E8}   # reserved; gateway diagnostics are reached over DoIP
     dids: *common_dids
     extra_dids:
       - {id: 0x6001, name: routed_request_count, type: u32, access: read}

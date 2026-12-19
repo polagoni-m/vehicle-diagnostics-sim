@@ -1,7 +1,7 @@
 """UDS service test cases (ISO 14229-1) against the BMS and inverter servers, in-process.
 
 Short S3 / security-delay values are used so the timeout behaviour can be measured
-inside a test run; the production-style defaults are S3 = 5 s, delay = 10 s.
+inside a test run; the default values are S3 = 5 s, delay = 10 s.
 """
 
 import time

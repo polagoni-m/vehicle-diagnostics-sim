@@ -1,0 +1,176 @@
+{
+ "host": {
+  "python": "3.12.3",
+  "system": "Linux",
+  "cpus": 12,
+  "bus": "python-can virtual interface + localhost sockets"
+ },
+ "samples_per_uds_measurement": 300,
+ "uds_can_direct": {
+  "tester_present_sf": {
+   "n": 300,
+   "median_ms": 0.179,
+   "p95_ms": 0.263,
+   "max_ms": 0.859,
+   "mean_ms": 0.195
+  },
+  "read_vin_multiframe": {
+   "n": 300,
+   "median_ms": 0.413,
+   "p95_ms": 0.593,
+   "max_ms": 1.493,
+   "mean_ms": 0.444
+  },
+  "read_cells_69B": {
+   "n": 300,
+   "median_ms": 0.657,
+   "p95_ms": 0.919,
+   "max_ms": 1.924,
+   "mean_ms": 0.693
+  },
+  "isotp_4095B": {
+   "bs_8": {
+    "n": 15,
+    "median_ms": 23.065,
+    "p95_ms": 32.183,
+    "max_ms": 33.567,
+    "mean_ms": 24.707,
+    "can_frames": 660,
+    "computed_500k_bus_ms": 146.5
+   },
+   "bs_0": {
+    "n": 15,
+    "median_ms": 5.143,
+    "p95_ms": 10.514,
+    "max_ms": 16.826,
+    "mean_ms": 6.495,
+    "can_frames": 587,
+    "computed_500k_bus_ms": 130.3
+   }
+  },
+  "routine_0x78": {
+   "routine_duration_ms": 300,
+   "first_0x78": {
+    "n": 15,
+    "median_ms": 0.249,
+    "p95_ms": 0.49,
+    "max_ms": 0.525,
+    "mean_ms": 0.286
+   },
+   "final": {
+    "n": 15,
+    "median_ms": 300.482,
+    "p95_ms": 300.767,
+    "max_ms": 300.85,
+    "mean_ms": 300.513
+   },
+   "p2_server_ms": 50
+  }
+ },
+ "uds_timers": {
+  "s3_configured_s": 1.0,
+  "s3_measured_s": 1.0009,
+  "lockout_configured_s": 1.0,
+  "lockout_released_after_s": 1.0017
+ },
+ "doip": {
+  "vehicle_identification_ms": 0.311,
+  "routing_activation_ms": 0.597,
+  "gateway_local_tester_present": {
+   "n": 300,
+   "median_ms": 0.563,
+   "p95_ms": 0.996,
+   "max_ms": 3.106,
+   "mean_ms": 0.633
+  },
+  "routed_bms_tester_present": {
+   "n": 300,
+   "median_ms": 0.983,
+   "p95_ms": 1.445,
+   "max_ms": 2.011,
+   "mean_ms": 1.033
+  },
+  "routed_bms_read_cells_69B": {
+   "n": 300,
+   "median_ms": 1.598,
+   "p95_ms": 2.194,
+   "max_ms": 2.984,
+   "mean_ms": 1.667
+  },
+  "diag_ack": {
+   "n": 300,
+   "median_ms": 0.406,
+   "p95_ms": 0.834,
+   "max_ms": 1.119,
+   "mean_ms": 0.454
+  },
+  "gateway_lost_comm_dtc_after_ms": 150.9,
+  "gateway_p2_client_ms": 150,
+  "gateway_lost_comm_status": 47,
+  "alive_check_takeover": {
+   "code": 16,
+   "alive_check_timeout_s": 0.5,
+   "activation_ms": 501.2
+  }
+ },
+ "xcp": {
+  "short_upload_round_trip": {
+   "n": 300,
+   "median_ms": 0.172,
+   "p95_ms": 0.352,
+   "max_ms": 0.755,
+   "mean_ms": 0.203
+  },
+  "calibration_to_dtc_ms": 48.8,
+  "daq_duration_s": 10.0,
+  "slave_ctr_gaps": 0,
+  "unknown_dto": 0,
+  "event_10ms": {
+   "samples": 1000,
+   "signals": 4,
+   "rate_hz": 100.0,
+   "mean_period_ms": 10.0,
+   "period_std_ms": 0.171,
+   "period_p99_dev_ms": 0.668,
+   "max_period_ms": 12.699,
+   "host_receive_period_std_ms": 0.368
+  },
+  "event_100ms": {
+   "samples": 100,
+   "signals": 3,
+   "rate_hz": 10.0,
+   "mean_period_ms": 100.0,
+   "period_std_ms": 0.189,
+   "period_p99_dev_ms": 1.016,
+   "max_period_ms": 101.047,
+   "host_receive_period_std_ms": 0.265
+  }
+ },
+ "lin": {
+  "baud": 19200,
+  "status_frame_4B_nominal_ms": 4.375,
+  "status_frame_4B_max_ms": 6.125,
+  "frame_8B_max_ms": 9.042,
+  "slot_ms": 10.0,
+  "schedule_cycle_ms": 20.0
+ },
+ "dtc_latency": {
+  "cell_overvoltage_debounce3_ms": 28.9,
+  "inverter_bms_timeout_ms": 150.2,
+  "lin_pump_no_response_ms": 90.0
+ },
+ "sim": {
+  "ticks": 528,
+  "overruns": 0,
+  "tick_lateness_p99_ms": 0.0
+ },
+ "j1939": {
+  "dm1_bam_sessions": 5,
+  "bam_gap_min_ms": 60.07,
+  "bam_gap_max_ms": 60.2,
+  "bam_errors": 0,
+  "eec1_frames": 53,
+  "eec1_mean_period_ms": 99.79
+ },
+ "wall_time_s": 26.3
+}

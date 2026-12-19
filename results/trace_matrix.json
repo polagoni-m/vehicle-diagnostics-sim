@@ -1,0 +1,270 @@
+{
+ "requirements": 40,
+ "requirements_covered": 40,
+ "requirements_passed": 40,
+ "tests": 141,
+ "tests_passed": 141,
+ "links": 175,
+ "untraced_requirements": [],
+ "unverified_requirements": [],
+ "orphan_tests": [],
+ "unknown_requirement_ids": [],
+ "failed_tests": [],
+ "matrix": {
+  "SYS-001": [
+   "tests/test_dtc.py::test_clear_all_and_single",
+   "tests/test_dtc.py::test_initial_status_is_0x50"
+  ],
+  "SYS-002": [
+   "tests/test_dtc.py::test_debounce_glitch_does_not_set_tf",
+   "tests/test_dtc.py::test_debounce_threshold_sets_failed_pending_and_confirmed"
+  ],
+  "SYS-003": [
+   "tests/test_dtc.py::test_debounce_threshold_sets_failed_pending_and_confirmed",
+   "tests/test_dtc.py::test_pending_cleared_after_passed_cycle",
+   "tests/test_dtc.py::test_two_cycle_confirmation",
+   "tests/test_scenarios.py::test_cell_undervoltage_two_cycle_confirmation"
+  ],
+  "SYS-004": [
+   "tests/test_dtc.py::test_aging_clears_confirmed_after_three_clean_cycles",
+   "tests/test_dtc.py::test_aging_restarts_on_new_failure",
+   "tests/test_dtc.py::test_untested_cycle_does_not_age",
+   "tests/test_scenarios.py::test_aging_and_healing_over_doip"
+  ],
+  "SYS-005": [
+   "tests/test_dtc.py::test_no_warning_indicator_when_not_configured",
+   "tests/test_dtc.py::test_warning_indicator_heals_after_two_cycles",
+   "tests/test_scenarios.py::test_aging_and_healing_over_doip"
+  ],
+  "SYS-006": [
+   "tests/test_dtc.py::test_snapshot_first_and_latest",
+   "tests/test_scenarios.py::test_cell_overvoltage_seen_over_doip",
+   "tests/test_uds_services.py::test_read_snapshot_record"
+  ],
+  "SYS-007": [
+   "tests/test_dtc.py::test_extended_data_counters",
+   "tests/test_uds_services.py::test_read_extended_data"
+  ],
+  "SYS-008": [
+   "tests/test_dtc.py::test_clear_all_and_single",
+   "tests/test_scenarios.py::test_clear_over_doip_redetects_active_fault",
+   "tests/test_uds_services.py::test_clear_dtc_and_redetect",
+   "tests/test_uds_services.py::test_clear_unknown_group"
+  ],
+  "SYS-009": [
+   "tests/test_uds_services.py::test_dtc_setting_reenabled_on_default_session",
+   "tests/test_uds_services.py::test_programming_session_only_from_extended",
+   "tests/test_uds_services.py::test_session_change_relocks_security",
+   "tests/test_uds_services.py::test_session_control_bad_subfunction_and_length",
+   "tests/test_uds_services.py::test_session_control_timing_parameters"
+  ],
+  "SYS-010": [
+   "tests/test_uds_services.py::test_s3_timeout_returns_to_default_and_relocks",
+   "tests/test_uds_services.py::test_tester_present_keeps_session_alive"
+  ],
+  "SYS-011": [
+   "tests/test_scenarios.py::test_wrong_key_nrc_forwarded",
+   "tests/test_uds_services.py::test_security_invalid_key_attempts_and_delay",
+   "tests/test_uds_services.py::test_security_sequence_and_session_errors",
+   "tests/test_uds_services.py::test_security_unlock_with_demo_key",
+   "tests/test_uds_services.py::test_session_change_relocks_security"
+  ],
+  "SYS-012": [
+   "tests/test_description.py::test_description_tables_loaded",
+   "tests/test_description.py::test_did_codec_clamps_and_checks_length",
+   "tests/test_description.py::test_did_codec_roundtrip[bms-16385-384.2]",
+   "tests/test_description.py::test_did_codec_roundtrip[bms-16386-80.5]",
+   "tests/test_description.py::test_did_codec_roundtrip[bms-16388-value2]",
+   "tests/test_description.py::test_did_codec_roundtrip[bms-61840-VDSIM00000000E001]",
+   "tests/test_description.py::test_did_codec_roundtrip[inverter-20481--12.5]",
+   "tests/test_description.py::test_did_codec_roundtrip[inverter-20482-value5]",
+   "tests/test_uds_services.py::test_read_did_errors",
+   "tests/test_uds_services.py::test_read_identification_dids",
+   "tests/test_uds_services.py::test_read_multiple_dids_multi_frame"
+  ],
+  "SYS-013": [
+   "tests/test_scenarios.py::test_uds_write_of_calibration_limit",
+   "tests/test_uds_services.py::test_write_did_preconditions",
+   "tests/test_uds_services.py::test_write_limit_changes_monitor"
+  ],
+  "SYS-014": [
+   "tests/test_dtc.py::test_mask_queries",
+   "tests/test_uds_services.py::test_read_dtc_count_and_list"
+  ],
+  "SYS-015": [
+   "tests/test_scenarios.py::test_motor_overtemperature_over_doip",
+   "tests/test_uds_services.py::test_read_dtc_info_errors",
+   "tests/test_uds_services.py::test_read_extended_data",
+   "tests/test_uds_services.py::test_read_snapshot_record"
+  ],
+  "SYS-016": [
+   "tests/test_scenarios.py::test_insulation_fault_and_measurement_routine",
+   "tests/test_uds_services.py::test_routine_preconditions",
+   "tests/test_uds_services.py::test_routine_start_stop",
+   "tests/test_uds_services.py::test_routine_with_response_pending"
+  ],
+  "SYS-017": [
+   "tests/test_doip.py::test_response_pending_forwarded",
+   "tests/test_uds_services.py::test_response_pending_repeated_before_p2star",
+   "tests/test_uds_services.py::test_routine_with_response_pending"
+  ],
+  "SYS-018": [
+   "tests/test_doip.py::test_suppressed_tester_present_is_not_lost_comm",
+   "tests/test_uds_services.py::test_tester_present",
+   "tests/test_uds_services.py::test_tester_present_keeps_session_alive"
+  ],
+  "SYS-019": [
+   "tests/test_doip.py::test_functional_request_fans_out",
+   "tests/test_uds_services.py::test_functional_addressing_suppresses_nrcs",
+   "tests/test_uds_services.py::test_session_control_bad_subfunction_and_length",
+   "tests/test_uds_services.py::test_unsupported_service"
+  ],
+  "SYS-020": [
+   "tests/test_uds_services.py::test_ecu_reset"
+  ],
+  "SYS-021": [
+   "tests/test_dtc.py::test_dtc_setting_off_freezes_status",
+   "tests/test_uds_services.py::test_control_dtc_setting",
+   "tests/test_uds_services.py::test_dtc_setting_reenabled_on_default_session"
+  ],
+  "SYS-022": [
+   "tests/test_doip.py::test_uds_over_doip_to_can_ecus",
+   "tests/test_isotp.py::test_length_limits",
+   "tests/test_isotp.py::test_multi_frame_roundtrip[300-0]",
+   "tests/test_isotp.py::test_multi_frame_roundtrip[4095-32]",
+   "tests/test_isotp.py::test_multi_frame_roundtrip[4095-8]",
+   "tests/test_isotp.py::test_multi_frame_roundtrip[62-8]",
+   "tests/test_isotp.py::test_multi_frame_roundtrip[8-8]",
+   "tests/test_isotp.py::test_single_frame",
+   "tests/test_isotp.py::test_stmin_encoding",
+   "tests/test_isotp.py::test_stmin_respected",
+   "tests/test_uds_services.py::test_read_multiple_dids_multi_frame"
+  ],
+  "SYS-023": [
+   "tests/test_isotp.py::test_missing_consecutive_frame_times_out",
+   "tests/test_isotp.py::test_missing_flow_control_times_out",
+   "tests/test_isotp.py::test_overflow_flow_control_aborts_sender",
+   "tests/test_isotp.py::test_wrong_sequence_number_aborts",
+   "tests/test_scenarios.py::test_corrupted_can_frame_in_response"
+  ],
+  "SYS-024": [
+   "tests/test_doip.py::test_udp_header_errors",
+   "tests/test_doip.py::test_vehicle_identification"
+  ],
+  "SYS-025": [
+   "tests/test_doip.py::test_activation_sa_different_from_registered",
+   "tests/test_doip.py::test_diag_before_activation_is_refused",
+   "tests/test_doip.py::test_routing_activation_codes"
+  ],
+  "SYS-026": [
+   "tests/test_doip.py::test_ack_precedes_routed_response",
+   "tests/test_doip.py::test_entity_status_and_power_mode",
+   "tests/test_doip.py::test_nack_raises_in_uds_transport",
+   "tests/test_doip.py::test_tcp_header_errors",
+   "tests/test_doip.py::test_udp_header_errors",
+   "tests/test_doip.py::test_unknown_target_address"
+  ],
+  "SYS-027": [
+   "tests/test_doip.py::test_alive_check_frees_dead_socket",
+   "tests/test_doip.py::test_alive_check_keeps_live_socket",
+   "tests/test_doip.py::test_initial_inactivity_closes_socket",
+   "tests/test_doip.py::test_same_sa_on_new_socket"
+  ],
+  "SYS-028": [
+   "tests/test_doip.py::test_ack_precedes_routed_response",
+   "tests/test_doip.py::test_functional_request_fans_out",
+   "tests/test_doip.py::test_lost_communication_sets_gateway_dtc",
+   "tests/test_doip.py::test_response_pending_forwarded",
+   "tests/test_doip.py::test_suppressed_tester_present_is_not_lost_comm",
+   "tests/test_doip.py::test_uds_over_doip_to_can_ecus",
+   "tests/test_scenarios.py::test_aging_and_healing_over_doip",
+   "tests/test_scenarios.py::test_cell_overvoltage_seen_over_doip",
+   "tests/test_scenarios.py::test_clear_over_doip_redetects_active_fault",
+   "tests/test_scenarios.py::test_corrupted_can_frame_in_response",
+   "tests/test_scenarios.py::test_lin_pump_faults_reach_tester",
+   "tests/test_scenarios.py::test_wrong_key_nrc_forwarded"
+  ],
+  "SYS-029": [
+   "tests/test_xcp.py::test_connect_and_status",
+   "tests/test_xcp.py::test_disconnected_slave_ignores_commands",
+   "tests/test_xcp.py::test_pyxcp_master_interoperability",
+   "tests/test_xcp.py::test_unknown_command"
+  ],
+  "SYS-030": [
+   "tests/test_xcp.py::test_pyxcp_master_interoperability",
+   "tests/test_xcp.py::test_short_upload_and_upload_measurements",
+   "tests/test_xcp.py::test_upload_out_of_range"
+  ],
+  "SYS-031": [
+   "tests/test_xcp.py::test_calibration_changes_dtc_threshold",
+   "tests/test_xcp.py::test_download_outside_calibration_is_write_protected",
+   "tests/test_xcp.py::test_pyxcp_master_interoperability"
+  ],
+  "SYS-032": [
+   "tests/test_xcp.py::test_daq_prescaler",
+   "tests/test_xcp.py::test_daq_processor_and_event_info",
+   "tests/test_xcp.py::test_daq_rates",
+   "tests/test_xcp.py::test_daq_sequence_errors"
+  ],
+  "SYS-033": [
+   "tests/test_lin.py::test_classic_and_enhanced_checksum",
+   "tests/test_lin.py::test_corrupted_checksum_detected_by_subscriber",
+   "tests/test_lin.py::test_frame_time_and_schedule_slots",
+   "tests/test_lin.py::test_protected_identifier[0-128]",
+   "tests/test_lin.py::test_protected_identifier[1-193]",
+   "tests/test_lin.py::test_protected_identifier[16-80]",
+   "tests/test_lin.py::test_protected_identifier[32-32]",
+   "tests/test_lin.py::test_protected_identifier[33-97]",
+   "tests/test_lin.py::test_protected_identifier[60-60]",
+   "tests/test_lin.py::test_protected_identifier[61-125]",
+   "tests/test_lin.py::test_protected_identifier[63-191]",
+   "tests/test_lin.py::test_wrong_parity_rejected"
+  ],
+  "SYS-034": [
+   "tests/test_lin.py::test_frame_time_and_schedule_slots",
+   "tests/test_lin.py::test_node_configuration_read_by_identifier",
+   "tests/test_lin.py::test_schedule_drives_pump",
+   "tests/test_lin.py::test_sleep_and_wakeup_without_false_dtc"
+  ],
+  "SYS-035": [
+   "tests/test_lin.py::test_pump_internal_fault_sets_bms_dtc",
+   "tests/test_lin.py::test_pump_no_response_sets_bms_dtc",
+   "tests/test_scenarios.py::test_lin_pump_faults_reach_tester"
+  ],
+  "SYS-036": [
+   "tests/test_scenarios.py::test_cell_overtemperature_drives_pump_and_dtc",
+   "tests/test_scenarios.py::test_cell_overvoltage_seen_over_doip",
+   "tests/test_scenarios.py::test_cell_undervoltage_two_cycle_confirmation",
+   "tests/test_scenarios.py::test_insulation_fault_and_measurement_routine",
+   "tests/test_uds_services.py::test_write_limit_changes_monitor"
+  ],
+  "SYS-037": [
+   "tests/test_j1939.py::test_dm1_broadcast_with_bam_on_network",
+   "tests/test_scenarios.py::test_bms_status_timeout_detected_by_inverter",
+   "tests/test_scenarios.py::test_motor_overtemperature_over_doip",
+   "tests/test_scenarios.py::test_phase_overcurrent_single_sample",
+   "tests/test_scenarios.py::test_uds_write_of_calibration_limit",
+   "tests/test_xcp.py::test_calibration_changes_dtc_threshold"
+  ],
+  "SYS-038": [
+   "tests/test_j1939.py::test_parse_identifier[217056256-expected0]",
+   "tests/test_j1939.py::test_parse_identifier[417988857-expected3]",
+   "tests/test_j1939.py::test_parse_identifier[419351279-expected1]",
+   "tests/test_j1939.py::test_parse_identifier[485294063-expected2]",
+   "tests/test_j1939.py::test_spn_190_decode"
+  ],
+  "SYS-039": [
+   "tests/test_j1939.py::test_bam_frames_and_reassembly",
+   "tests/test_j1939.py::test_bam_receiver_errors",
+   "tests/test_j1939.py::test_dm1_broadcast_with_bam_on_network",
+   "tests/test_j1939.py::test_dm1_encoding"
+  ],
+  "SYS-040": [
+   "tests/test_results_consistency.py::test_candump_log_format",
+   "tests/test_results_consistency.py::test_committed_results_are_consistent",
+   "tests/test_results_consistency.py::test_doorstop_requirements_all_traced_by_this_suite",
+   "tests/test_results_consistency.py::test_measurements_within_requirement_limits",
+   "tests/test_results_consistency.py::test_readme_results_block_matches_committed_results"
+  ]
+ }
+}

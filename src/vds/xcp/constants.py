@@ -1,0 +1,63 @@
+"""ASAM MCD-1 XCP command codes, error codes and packet identifiers used here."""
+
+import struct
+
+# command codes (master -> slave)
+CONNECT = 0xFF
+DISCONNECT = 0xFE
+GET_STATUS = 0xFD
+SYNCH = 0xFC
+GET_COMM_MODE_INFO = 0xFB
+GET_ID = 0xFA
+SET_MTA = 0xF6
+UPLOAD = 0xF5
+SHORT_UPLOAD = 0xF4
+DOWNLOAD = 0xF0
+SET_DAQ_PTR = 0xE2
+WRITE_DAQ = 0xE1
+SET_DAQ_LIST_MODE = 0xE0
+START_STOP_DAQ_LIST = 0xDE
+START_STOP_SYNCH = 0xDD
+GET_DAQ_CLOCK = 0xDC
+GET_DAQ_PROCESSOR_INFO = 0xDA
+GET_DAQ_RESOLUTION_INFO = 0xD9
+GET_DAQ_EVENT_INFO = 0xD7
+FREE_DAQ = 0xD6
+ALLOC_DAQ = 0xD5
+ALLOC_ODT = 0xD4
+ALLOC_ODT_ENTRY = 0xD3
+
+# packet identifiers (slave -> master)
+PID_RES = 0xFF
+PID_ERR = 0xFE
+PID_EV = 0xFD
+PID_SERV = 0xFC
+
+# error codes
+ERR_CMD_SYNCH = 0x00
+ERR_CMD_BUSY = 0x10
+ERR_DAQ_ACTIVE = 0x11
+ERR_CMD_UNKNOWN = 0x20
+ERR_CMD_SYNTAX = 0x21
+ERR_OUT_OF_RANGE = 0x22
+ERR_WRITE_PROTECTED = 0x23
+ERR_ACCESS_DENIED = 0x24
+ERR_MODE_NOT_VALID = 0x27
+ERR_SEQUENCE = 0x29
+ERR_DAQ_CONFIG = 0x2A
+ERR_MEMORY_OVERFLOW = 0x30
+
+ERROR_NAMES = {v: k for k, v in list(globals().items()) if k.startswith("ERR_")}
+
+# XCP on Ethernet header: LEN (2) + CTR (2), little-endian
+ETH_HEADER = struct.Struct("<HH")
+DEFAULT_PORT = 5555
+
+# session status bits
+SS_DAQ_RUNNING = 0x40
+# resource bits
+RES_CAL_PAG, RES_DAQ, RES_STIM, RES_PGM = 0x01, 0x04, 0x08, 0x10
+# DAQ list mode bits
+DAQ_MODE_TIMESTAMP = 0x10
+DAQ_MODE_SELECTED = 0x01
+DAQ_MODE_RUNNING = 0x40

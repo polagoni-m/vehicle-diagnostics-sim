@@ -292,10 +292,10 @@ class UdsServer:
         d = self.ecu.defn.dids.get(did)
         if d is None or not d.writable:
             raise NegativeResponse(NRC.REQUEST_OUT_OF_RANGE)
-        if len(req) - 3 != d.size:
-            raise NegativeResponse(NRC.INCORRECT_MESSAGE_LENGTH)
         if d.write_security and self.unlocked != d.write_security:
             raise NegativeResponse(NRC.SECURITY_ACCESS_DENIED)
+        if len(req) - 3 != d.size:  # total length is checked after security (ISO 14229-1 NRC order)
+            raise NegativeResponse(NRC.INCORRECT_MESSAGE_LENGTH)
         if not self.ecu.write_did(did, req[3:]):
             raise NegativeResponse(NRC.REQUEST_OUT_OF_RANGE)
         return bytes([0x6E]) + req[1:3]

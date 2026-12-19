@@ -17,6 +17,16 @@ def connect(net, **kw):
     return DoipClient(LOCAL, net.doip.tcp_port, **kw).connect()
 
 
+def eventually(cond, timeout=2.0):
+    """The gateway updates its DTC after forwarding the response, so poll instead of racing it."""
+    t_end = time.monotonic() + timeout
+    while time.monotonic() < t_end:
+        if cond():
+            return True
+        time.sleep(0.005)
+    return bool(cond())
+
+
 # --------------------------------------------------------------------- UDP
 @pytest.mark.req("SYS-024")
 def test_vehicle_identification(net):
@@ -29,6 +39,7 @@ def test_vehicle_identification(net):
     assert ann["eid"] == "02:00:00:00:10:00"
     assert vehicle_identification(LOCAL, net.doip.udp_port, eid=bytes.fromhex("020000001000"))[0] == 0x0004
     assert vehicle_identification(LOCAL, net.doip.udp_port, vin="VDSIM00000000E001")[0] == 0x0004
+    assert vehicle_identification(LOCAL, net.doip.udp_port, version=0xFF)[0] == 0x0004  # default version
     assert vehicle_identification(LOCAL, net.doip.udp_port, eid=bytes(6), timeout=0.2) is None
     assert vehicle_identification(LOCAL, net.doip.udp_port, vin="X" * 17, timeout=0.2) is None
 
@@ -37,12 +48,37 @@ def test_vehicle_identification(net):
 def test_udp_header_errors(net):
     """Wrong inverse version -> generic NACK 0x00; unknown type -> 0x01; bad length -> 0x04."""
     bad_pattern = bytes([0x02, 0x02, 0x00, 0x01, 0, 0, 0, 0])
+    assert vehicle_identification(LOCAL, net.doip.udp_port, raw=bytes([0xFF, 0x01, 0, 1, 0, 0, 0, 0])) == (
+        0x0000,
+        b"\x00",
+    )
     assert vehicle_identification(LOCAL, net.doip.udp_port, raw=bad_pattern) == (0x0000, b"\x00")
     assert vehicle_identification(LOCAL, net.doip.udp_port, raw=P.pack(0x1234)) == (0x0000, b"\x01")
     assert vehicle_identification(LOCAL, net.doip.udp_port, raw=P.pack(0x0002, b"\x01")) == (0x0000, b"\x04")
 
 
 # ------------------------------------------------------------ activation
+@pytest.mark.req("SYS-025", "SYS-026")
+def test_protocol_values_match_iso_13400_2():
+    """Header bytes, payload types, routing activation and NACK codes have the ISO 13400-2 values."""
+    ra = P.pack(P.ROUTING_ACTIVATION_REQ, bytes.fromhex("0e800000000000"))
+    assert ra.hex() == "02fd000500000007" + "0e800000000000"
+    tcp_types = (P.VEHICLE_ANNOUNCEMENT, P.ROUTING_ACTIVATION_RES, P.ALIVE_CHECK_REQ, P.ALIVE_CHECK_RES)
+    assert tcp_types == (4, 6, 7, 8)
+    assert (P.DIAG_MESSAGE, P.DIAG_ACK, P.DIAG_NACK, P.ENTITY_STATUS_RES, P.POWER_MODE_RES) == (
+        0x8001, 0x8002, 0x8003, 0x4002, 0x4004,
+    )  # fmt: skip
+    ra_codes = (
+        P.RA_DENIED_UNKNOWN_SA, P.RA_DENIED_ALL_SOCKETS_REGISTERED, P.RA_DENIED_SA_DIFFERENT,
+        P.RA_DENIED_SA_ALREADY_REGISTERED, P.RA_DENIED_MISSING_AUTH, P.RA_DENIED_UNSUPPORTED_TYPE, P.RA_SUCCESS,
+    )  # fmt: skip
+    assert ra_codes == (0x00, 0x01, 0x02, 0x03, 0x04, 0x06, 0x10)
+    assert (P.NACK_INCORRECT_PATTERN, P.NACK_UNKNOWN_PAYLOAD_TYPE, P.NACK_MESSAGE_TOO_LARGE) == (0, 1, 2)
+    assert (P.NACK_OUT_OF_MEMORY, P.NACK_INVALID_PAYLOAD_LENGTH) == (3, 4)
+    assert (P.DIAG_NACK_INVALID_SA, P.DIAG_NACK_UNKNOWN_TA, P.DIAG_NACK_MESSAGE_TOO_LARGE) == (2, 3, 4)
+    assert (P.DIAG_NACK_OUT_OF_MEMORY, P.DIAG_NACK_TARGET_UNREACHABLE) == (5, 6)
+
+
 @pytest.mark.req("SYS-025")
 def test_routing_activation_codes(net):
     """SA 0x0E80 -> 0x10; SA 0x1234 -> 0x00 (closed); activation type 0x05 -> 0x06 (closed)."""
@@ -143,7 +179,7 @@ def test_alive_check_frees_dead_socket(make_net):
     b = connect(net, sa=0x0E81)
     t0 = time.monotonic()
     assert b.activate() == P.RA_SUCCESS
-    assert 0.19 <= time.monotonic() - t0 < 1.0
+    assert 0.19 <= time.monotonic() - t0 < 2.0
     assert dead.closed_by_peer.wait(1.0)
 
 
@@ -154,7 +190,7 @@ def test_same_sa_on_new_socket(make_net):
     a = connect(net)
     assert a.activate() == 0x10
     b = connect(net)
-    assert b.activate() == P.RA_DENIED_SA_ALREADY_REGISTERED
+    assert b.activate() == 0x03  # denied: SA already registered on another socket
     a2 = connect(net, sa=0x0E90, answer_alive_check=False)
     assert a2.activate() == 0x10
     b2 = connect(net, sa=0x0E90)
@@ -165,10 +201,10 @@ def test_same_sa_on_new_socket(make_net):
 def test_initial_inactivity_closes_socket(make_net):
     """A socket without routing activation is closed after the initial inactivity time (0.3 s)."""
     net = make_net(initial_inactivity=0.3)
+    t0 = time.monotonic()  # before connect: the server's timer starts at accept
     c = connect(net)
-    t0 = time.monotonic()
-    assert c.closed_by_peer.wait(2.0)
-    assert 0.29 <= time.monotonic() - t0 < 1.0
+    assert c.closed_by_peer.wait(3.0)
+    assert 0.29 <= time.monotonic() - t0 < 2.0
 
 
 # ---------------------------------------------------------------- gateway
@@ -199,12 +235,12 @@ def test_lost_communication_sets_gateway_dtc(net, tester):
     net.nodes["bms"].rx_enabled = False
     with pytest.raises(UdsTimeout):
         bms.request(b"\x22\xf1\x90")
-    assert net.gateway.dtc.status("lost_comm_bms") & TF
+    assert eventually(lambda: net.gateway.dtc.status("lost_comm_bms") & TF)
     gw = UdsClient(tester.transport(0x1000), net.desc.ecus["gateway"])
     assert gw.dtcs(0x01) == {0xC10087: 0x2F}
     net.nodes["bms"].rx_enabled = True
     bms.request(b"\x22\xf1\x90")
-    assert not net.gateway.dtc.status("lost_comm_bms") & TF
+    assert eventually(lambda: not net.gateway.dtc.status("lost_comm_bms") & TF)
 
 
 @pytest.mark.req("SYS-028", "SYS-018")

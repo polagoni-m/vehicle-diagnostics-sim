@@ -52,6 +52,22 @@ def test_initial_status_is_0x50():
     assert status_str(0x50) == "TNCSLC|TNCTOC"
 
 
+@pytest.mark.req("SYS-001")
+def test_status_bit_positions():
+    """Status bits sit at the ISO 14229-1 positions: TF 0x01 ... WIR 0x80."""
+    assert (TF, TFTOC, PDTC, CDTC, TNCSLC, TFSLC, TNCTOC, WIR) == (1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80)
+
+
+@pytest.mark.req("SYS-001", "SYS-002")
+def test_qualified_pass_clears_not_completed_bits():
+    """A qualified pass from 0x50 gives status 0x00; a qualified failure gives 0x2F (+WIR 0x80 if set)."""
+    mgr, _ = make()
+    pass_(mgr, "cell_overvoltage", 3)
+    assert mgr.status("cell_overvoltage") == 0x00
+    fail(mgr, "cell_overvoltage", 3)
+    assert mgr.status("cell_overvoltage") & 0x7F == 0x2F
+
+
 @pytest.mark.req("SYS-002")
 def test_debounce_glitch_does_not_set_tf():
     """Two failing samples below threshold 3, then passes: testFailed never set."""

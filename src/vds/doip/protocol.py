@@ -12,6 +12,7 @@ from dataclasses import dataclass
 HEADER = struct.Struct(">BBHI")
 DEFAULT_VERSION = 0x02  # ISO 13400-2:2012
 ACCEPTED_VERSIONS = {0x01, 0x02, 0x03}
+DEFAULT_ID_REQ_VERSION = 0xFF  # allowed only on vehicle identification requests
 DOIP_PORT = 13400
 MAX_PAYLOAD = 4095 + 4  # largest UDS message plus SA/TA
 
@@ -32,6 +33,8 @@ POWER_MODE_RES = 0x4004
 DIAG_MESSAGE = 0x8001
 DIAG_ACK = 0x8002
 DIAG_NACK = 0x8003
+
+ID_REQUEST_TYPES = {VEHICLE_ID_REQ, VEHICLE_ID_REQ_EID, VEHICLE_ID_REQ_VIN}
 
 KNOWN_TYPES = {
     GENERIC_NACK, VEHICLE_ID_REQ, VEHICLE_ID_REQ_EID, VEHICLE_ID_REQ_VIN, VEHICLE_ANNOUNCEMENT,
@@ -84,6 +87,12 @@ class Header:
     @property
     def pattern_ok(self) -> bool:
         return self.version in ACCEPTED_VERSIONS and self.inverse == self.version ^ 0xFF
+
+    @property
+    def id_request_pattern_ok(self) -> bool:
+        """Vehicle identification requests may also use the default version 0xFF / 0x00."""
+        default = self.version == DEFAULT_ID_REQ_VERSION and self.inverse == 0x00
+        return self.pattern_ok or (default and self.payload_type in ID_REQUEST_TYPES)
 
 
 def mac_bytes(text: str) -> bytes:

@@ -108,7 +108,7 @@ class DoipServer:
                 continue
             h = P.Header.parse(data)
             payload = data[8:]
-            if not h.pattern_ok:
+            if not h.id_request_pattern_ok:
                 self.udp.sendto(
                     P.pack(P.GENERIC_NACK, bytes([P.NACK_INCORRECT_PATTERN]), self.c.version), addr
                 )

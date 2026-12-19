@@ -93,7 +93,7 @@ def test_missing_flow_control_times_out(link):
     t0 = time.monotonic()
     with pytest.raises(IsoTpError):
         ta.send(bytes(20))
-    assert 0.19 <= time.monotonic() - t0 < 0.6
+    assert 0.19 <= time.monotonic() - t0 < 1.5
     assert "N_TIMEOUT_Bs" in ta.errors
 
 

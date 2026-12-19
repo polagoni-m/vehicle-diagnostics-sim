@@ -173,8 +173,10 @@ Host: Python 3.12.3, Linux, 12 logical CPUs. Simulation tick overruns during the
   arbitration, error frames, bus-off or bit stuffing. The 500 kbit/s figures above are computed,
   not measured. LIN has no physical layer (break/sync fields, bit errors) and runs on virtual time.
 - Timing is host-dependent: Python threads and the OS scheduler set the latencies and jitter
-  (the XCP DAQ rows are a scheduler measurement, not a guarantee). CI runs the tests, not the
-  timing measurement.
+  (the XCP DAQ rows are a scheduler measurement, not a guarantee). CI runs the tests and only a
+  smoke run of the timing measurement. Timer tests assert ordering plus wide bounds (for example
+  N_Bs 0.2 s accepted as 0.19-1.5 s, DAQ periods checked by DTO count and median gap) so
+  they hold on a loaded, shared CI runner.
 - UDS covers the services listed above; no 0x23/0x3D memory access, 0x28, 0x2F, 0x34-0x37
   download, authentication (0x29) or periodic DIDs. One security level, with a public demo key.
 - DoIP: no TLS (ISO 13400-2:2019 port 3496), no announcement broadcast at start-up, no

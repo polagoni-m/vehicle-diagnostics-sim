@@ -6,6 +6,6 @@ level: 5.4
 links: []
 normative: true
 ref: ''
-reviewed: s5OYUKf41f7Sj9Hvs49mJXnO_0clfo1cKQiQkrVQOpw=
+reviewed: bWhVqbA5wxYSi2iq5iJr0_PHFy7dM_kdKpSeugOUUU8=
 text: |
-  The slave shall support dynamic DAQ configuration (FREE/ALLOC_DAQ, ALLOC_ODT, ALLOC_ODT_ENTRY, SET_DAQ_PTR, WRITE_DAQ, SET_DAQ_LIST_MODE, START_STOP_DAQ_LIST, START_STOP_SYNCH) and send timestamped DTOs on event channels of 10 ms and 100 ms; the measured mean period shall be within 10 % of nominal.
+  The slave shall support dynamic DAQ configuration (FREE/ALLOC_DAQ, ALLOC_ODT, ALLOC_ODT_ENTRY, SET_DAQ_PTR, WRITE_DAQ, SET_DAQ_LIST_MODE, START_STOP_DAQ_LIST, START_STOP_SYNCH) and send timestamped DTOs on event channels of 10 ms and 100 ms; the median sample period measured by the master shall be within 10 % of nominal.

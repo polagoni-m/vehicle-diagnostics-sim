@@ -1,6 +1,6 @@
 {
- "total": 141,
- "passed": 141,
+ "total": 145,
+ "passed": 145,
  "failed": 0,
  "skipped": 0,
  "suites": {
@@ -9,12 +9,12 @@
    "total": 8
   },
   "test_doip.py": {
-   "passed": 19,
-   "total": 19
+   "passed": 20,
+   "total": 20
   },
   "test_dtc.py": {
-   "passed": 15,
-   "total": 15
+   "passed": 17,
+   "total": 17
   },
   "test_isotp.py": {
    "passed": 13,
@@ -41,10 +41,10 @@
    "total": 30
   },
   "test_xcp.py": {
-   "passed": 12,
-   "total": 12
+   "passed": 13,
+   "total": 13
   }
  },
  "python": "3.12.3",
- "suite_wall_time_s": 19.94
+ "suite_wall_time_s": 23.72
 }

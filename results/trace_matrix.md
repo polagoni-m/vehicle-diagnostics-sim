@@ -1,13 +1,13 @@
 # Requirement trace matrix
 
-40 requirements (doorstop document `SYS`), 141 test cases, 175 requirement links. Requirements with all linked test cases passing: 40/40.
+40 requirements (doorstop document `SYS`), 145 test cases, 181 requirement links. Requirements with all linked test cases passing: 40/40.
 
 Untraced requirements: 0. Orphan test cases: 0. Unknown requirement IDs: 0. Failed test cases: 0.
 
 | ID | Level | Requirement | Tests (passed/total) | Status |
 |---|---|---|---|---|
-| SYS-001 | 1.1 | DTC status byte | 2/2 | PASS |
-| SYS-002 | 1.2 | Fault debouncing | 2/2 | PASS |
+| SYS-001 | 1.1 | DTC status byte | 4/4 | PASS |
+| SYS-002 | 1.2 | Fault debouncing | 3/3 | PASS |
 | SYS-003 | 1.3 | Pending and confirmed DTC | 4/4 | PASS |
 | SYS-004 | 1.4 | DTC aging | 4/4 | PASS |
 | SYS-005 | 1.5 | Warning indicator healing | 3/3 | PASS |
@@ -30,14 +30,14 @@ Untraced requirements: 0. Orphan test cases: 0. Unknown requirement IDs: 0. Fail
 | SYS-022 | 3.1 | ISO-TP segmentation | 11/11 | PASS |
 | SYS-023 | 3.2 | ISO-TP error handling | 5/5 | PASS |
 | SYS-024 | 4.1 | DoIP vehicle identification | 2/2 | PASS |
-| SYS-025 | 4.2 | DoIP routing activation | 3/3 | PASS |
-| SYS-026 | 4.3 | DoIP diagnostic message acknowledgement | 6/6 | PASS |
+| SYS-025 | 4.2 | DoIP routing activation | 4/4 | PASS |
+| SYS-026 | 4.3 | DoIP diagnostic message acknowledgement | 7/7 | PASS |
 | SYS-027 | 4.4 | DoIP alive check and inactivity | 4/4 | PASS |
 | SYS-028 | 4.5 | Gateway routing | 12/12 | PASS |
 | SYS-029 | 5.1 | XCP connection | 4/4 | PASS |
 | SYS-030 | 5.2 | XCP measurement upload | 3/3 | PASS |
 | SYS-031 | 5.3 | XCP calibration download | 3/3 | PASS |
-| SYS-032 | 5.4 | XCP DAQ | 4/4 | PASS |
+| SYS-032 | 5.4 | XCP DAQ | 5/5 | PASS |
 | SYS-033 | 6.1 | LIN frame layer | 12/12 | PASS |
 | SYS-034 | 6.2 | LIN schedule, sleep and wakeup | 4/4 | PASS |
 | SYS-035 | 6.3 | LIN fault propagation | 3/3 | PASS |
@@ -55,6 +55,8 @@ Each ECU shall keep an ISO 14229-1 status byte for every configured DTC, report 
 
 - `tests/test_dtc.py::test_clear_all_and_single`
 - `tests/test_dtc.py::test_initial_status_is_0x50`
+- `tests/test_dtc.py::test_qualified_pass_clears_not_completed_bits`
+- `tests/test_dtc.py::test_status_bit_positions`
 
 ### SYS-002 Fault debouncing
 
@@ -62,6 +64,7 @@ A DTC shall become testFailed only after its configured number of consecutive fa
 
 - `tests/test_dtc.py::test_debounce_glitch_does_not_set_tf`
 - `tests/test_dtc.py::test_debounce_threshold_sets_failed_pending_and_confirmed`
+- `tests/test_dtc.py::test_qualified_pass_clears_not_completed_bits`
 
 ### SYS-003 Pending and confirmed DTC
 
@@ -267,6 +270,7 @@ Routing activation shall succeed (0x10) for tester source addresses 0x0E00-0x0FF
 
 - `tests/test_doip.py::test_activation_sa_different_from_registered`
 - `tests/test_doip.py::test_diag_before_activation_is_refused`
+- `tests/test_doip.py::test_protocol_values_match_iso_13400_2`
 - `tests/test_doip.py::test_routing_activation_codes`
 
 ### SYS-026 DoIP diagnostic message acknowledgement
@@ -276,6 +280,7 @@ Every routed diagnostic message shall be acknowledged with 0x8002 before the res
 - `tests/test_doip.py::test_ack_precedes_routed_response`
 - `tests/test_doip.py::test_entity_status_and_power_mode`
 - `tests/test_doip.py::test_nack_raises_in_uds_transport`
+- `tests/test_doip.py::test_protocol_values_match_iso_13400_2`
 - `tests/test_doip.py::test_tcp_header_errors`
 - `tests/test_doip.py::test_udp_header_errors`
 - `tests/test_doip.py::test_unknown_target_address`
@@ -333,12 +338,13 @@ DOWNLOAD into the calibration area shall change the inverter calibration (motor 
 
 ### SYS-032 XCP DAQ
 
-The slave shall support dynamic DAQ configuration (FREE/ALLOC_DAQ, ALLOC_ODT, ALLOC_ODT_ENTRY, SET_DAQ_PTR, WRITE_DAQ, SET_DAQ_LIST_MODE, START_STOP_DAQ_LIST, START_STOP_SYNCH) and send timestamped DTOs on event channels of 10 ms and 100 ms; the measured mean period shall be within 10 % of nominal.
+The slave shall support dynamic DAQ configuration (FREE/ALLOC_DAQ, ALLOC_ODT, ALLOC_ODT_ENTRY, SET_DAQ_PTR, WRITE_DAQ, SET_DAQ_LIST_MODE, START_STOP_DAQ_LIST, START_STOP_SYNCH) and send timestamped DTOs on event channels of 10 ms and 100 ms; the median sample period measured by the master shall be within 10 % of nominal.
 
 - `tests/test_xcp.py::test_daq_prescaler`
 - `tests/test_xcp.py::test_daq_processor_and_event_info`
 - `tests/test_xcp.py::test_daq_rates`
 - `tests/test_xcp.py::test_daq_sequence_errors`
+- `tests/test_xcp.py::test_first_pid_counts_odts_of_previous_lists`
 
 ### SYS-033 LIN frame layer
 

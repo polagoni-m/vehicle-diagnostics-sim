@@ -1,7 +1,7 @@
 {
  "python": "3.12.3",
  "platform": "linux",
- "wall_time_s": 19.94,
+ "wall_time_s": 23.72,
  "tests": [
   {
    "nodeid": "tests/test_description.py::test_description_tables_loaded",
@@ -10,7 +10,7 @@
    ],
    "description": "Three ECUs with DIDs, DTCs and routines; snapshot DIDs all defined.",
    "outcome": "passed",
-   "duration": 0.0004
+   "duration": 0.0002
   },
   {
    "nodeid": "tests/test_description.py::test_did_codec_clamps_and_checks_length",
@@ -37,7 +37,7 @@
    ],
    "description": "encode() then decode() returns the physical value.",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0003
   },
   {
    "nodeid": "tests/test_description.py::test_did_codec_roundtrip[bms-16388-value2]",
@@ -46,7 +46,7 @@
    ],
    "description": "encode() then decode() returns the physical value.",
    "outcome": "passed",
-   "duration": 0.0003
+   "duration": 0.0002
   },
   {
    "nodeid": "tests/test_description.py::test_did_codec_roundtrip[bms-61840-VDSIM00000000E001]",
@@ -64,7 +64,7 @@
    ],
    "description": "encode() then decode() returns the physical value.",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0003
   },
   {
    "nodeid": "tests/test_description.py::test_did_codec_roundtrip[inverter-20482-value5]",
@@ -73,7 +73,7 @@
    ],
    "description": "encode() then decode() returns the physical value.",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0003
   },
   {
    "nodeid": "tests/test_doip.py::test_ack_precedes_routed_response",
@@ -83,7 +83,7 @@
    ],
    "description": "0x22 F190 to the BMS: 0x8002 ACK (code 0x00) arrives before the 0x8001 response.",
    "outcome": "passed",
-   "duration": 0.0821
+   "duration": 0.0733
   },
   {
    "nodeid": "tests/test_doip.py::test_activation_sa_different_from_registered",
@@ -92,7 +92,7 @@
    ],
    "description": "Re-activating a registered socket with another SA -> 0x02.",
    "outcome": "passed",
-   "duration": 0.08
+   "duration": 0.0821
   },
   {
    "nodeid": "tests/test_doip.py::test_alive_check_frees_dead_socket",
@@ -101,7 +101,7 @@
    ],
    "description": "A registered tester that does not answer the alive check loses its slot to the new tester.",
    "outcome": "passed",
-   "duration": 0.2805
+   "duration": 0.2803
   },
   {
    "nodeid": "tests/test_doip.py::test_alive_check_keeps_live_socket",
@@ -110,7 +110,7 @@
    ],
    "description": "max_sockets=1: a second tester triggers an alive check; the live first tester keeps the slot.",
    "outcome": "passed",
-   "duration": 0.0807
+   "duration": 0.0812
   },
   {
    "nodeid": "tests/test_doip.py::test_diag_before_activation_is_refused",
@@ -119,7 +119,7 @@
    ],
    "description": "A diagnostic message on a socket without routing activation -> NACK 0x02, socket closed.",
    "outcome": "passed",
-   "duration": 0.0804
+   "duration": 0.0739
   },
   {
    "nodeid": "tests/test_doip.py::test_entity_status_and_power_mode",
@@ -128,7 +128,7 @@
    ],
    "description": "Entity status reports node type 0x00, max sockets 2, max data size; power mode ready.",
    "outcome": "passed",
-   "duration": 0.082
+   "duration": 0.0761
   },
   {
    "nodeid": "tests/test_doip.py::test_functional_request_fans_out",
@@ -138,7 +138,7 @@
    ],
    "description": "3E 00 to functional address 0xE400 is answered by gateway, BMS and inverter.",
    "outcome": "passed",
-   "duration": 0.0852
+   "duration": 0.0744
   },
   {
    "nodeid": "tests/test_doip.py::test_initial_inactivity_closes_socket",
@@ -147,7 +147,7 @@
    ],
    "description": "A socket without routing activation is closed after the initial inactivity time (0.3 s).",
    "outcome": "passed",
-   "duration": 0.3807
+   "duration": 0.379
   },
   {
    "nodeid": "tests/test_doip.py::test_lost_communication_sets_gateway_dtc",
@@ -156,7 +156,7 @@
    ],
    "description": "A deaf BMS (CAN rx disabled): tester times out and the gateway sets lost_comm_bms; recovery heals TF.",
    "outcome": "passed",
-   "duration": 0.4779
+   "duration": 0.4805
   },
   {
    "nodeid": "tests/test_doip.py::test_nack_raises_in_uds_transport",
@@ -165,7 +165,17 @@
    ],
    "description": "The UDS transport adapter surfaces a DoIP NACK as an exception.",
    "outcome": "passed",
-   "duration": 0.0771
+   "duration": 0.082
+  },
+  {
+   "nodeid": "tests/test_doip.py::test_protocol_values_match_iso_13400_2",
+   "requirements": [
+    "SYS-025",
+    "SYS-026"
+   ],
+   "description": "Header bytes, payload types, routing activation and NACK codes have the ISO 13400-2 values.",
+   "outcome": "passed",
+   "duration": 0.0003
   },
   {
    "nodeid": "tests/test_doip.py::test_response_pending_forwarded",
@@ -175,7 +185,7 @@
    ],
    "description": "BMS insulation routine over DoIP -> CAN: the 0x78 and the final response are both forwarded.",
    "outcome": "passed",
-   "duration": 0.3807
+   "duration": 0.3849
   },
   {
    "nodeid": "tests/test_doip.py::test_routing_activation_codes",
@@ -184,7 +194,7 @@
    ],
    "description": "SA 0x0E80 -> 0x10; SA 0x1234 -> 0x00 (closed); activation type 0x05 -> 0x06 (closed).",
    "outcome": "passed",
-   "duration": 0.0849
+   "duration": 0.0776
   },
   {
    "nodeid": "tests/test_doip.py::test_same_sa_on_new_socket",
@@ -193,7 +203,7 @@
    ],
    "description": "The same SA on a second socket: alive -> 0x03; after the first socket dies the SA moves.",
    "outcome": "passed",
-   "duration": 0.2781
+   "duration": 0.2795
   },
   {
    "nodeid": "tests/test_doip.py::test_suppressed_tester_present_is_not_lost_comm",
@@ -203,7 +213,7 @@
    ],
    "description": "3E 80 through the gateway: no response forwarded and no lost-communication DTC.",
    "outcome": "passed",
-   "duration": 0.5321
+   "duration": 0.5308
   },
   {
    "nodeid": "tests/test_doip.py::test_tcp_header_errors",
@@ -212,7 +222,7 @@
    ],
    "description": "Unknown payload type -> NACK 0x01 (kept open); bad length -> 0x04 and bad pattern -> 0x00 (closed).",
    "outcome": "passed",
-   "duration": 0.0883
+   "duration": 0.0748
   },
   {
    "nodeid": "tests/test_doip.py::test_udp_header_errors",
@@ -222,7 +232,7 @@
    ],
    "description": "Wrong inverse version -> generic NACK 0x00; unknown type -> 0x01; bad length -> 0x04.",
    "outcome": "passed",
-   "duration": 0.0832
+   "duration": 0.0771
   },
   {
    "nodeid": "tests/test_doip.py::test_uds_over_doip_to_can_ecus",
@@ -232,7 +242,7 @@
    ],
    "description": "UDS client over DoIP: BMS multi-frame DID (32 bytes on CAN), inverter VIN, gateway local DID.",
    "outcome": "passed",
-   "duration": 0.0793
+   "duration": 0.0784
   },
   {
    "nodeid": "tests/test_doip.py::test_unknown_target_address",
@@ -241,7 +251,7 @@
    ],
    "description": "Target 0x1234 is not routable -> NACK 0x03; the socket stays usable.",
    "outcome": "passed",
-   "duration": 0.0833
+   "duration": 0.0769
   },
   {
    "nodeid": "tests/test_doip.py::test_vehicle_identification",
@@ -250,7 +260,7 @@
    ],
    "description": "Plain, EID and VIN requests return VIN, LA 0x1000, EID, GID; mismatches stay silent.",
    "outcome": "passed",
-   "duration": 0.491
+   "duration": 0.4839
   },
   {
    "nodeid": "tests/test_dtc.py::test_aging_clears_confirmed_after_three_clean_cycles",
@@ -278,7 +288,7 @@
    ],
    "description": "Clear single DTC, then all; unknown group is refused; status returns to 0x50.",
    "outcome": "passed",
-   "duration": 0.0003
+   "duration": 0.0002
   },
   {
    "nodeid": "tests/test_dtc.py::test_debounce_glitch_does_not_set_tf",
@@ -287,7 +297,7 @@
    ],
    "description": "Two failing samples below threshold 3, then passes: testFailed never set.",
    "outcome": "passed",
-   "duration": 0.0004
+   "duration": 0.0001
   },
   {
    "nodeid": "tests/test_dtc.py::test_debounce_threshold_sets_failed_pending_and_confirmed",
@@ -297,7 +307,7 @@
    ],
    "description": "Third failing sample qualifies the fault; confirm_cycles=1 confirms immediately.",
    "outcome": "passed",
-   "duration": 0.0003
+   "duration": 0.0002
   },
   {
    "nodeid": "tests/test_dtc.py::test_dtc_setting_off_freezes_status",
@@ -324,7 +334,7 @@
    ],
    "description": "Every DTC starts at 0x50 (TNCSLC|TNCTOC).",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0003
   },
   {
    "nodeid": "tests/test_dtc.py::test_mask_queries",
@@ -333,7 +343,7 @@
    ],
    "description": "by_mask/count_by_mask select DTCs whose status AND mask is non-zero.",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0001
   },
   {
    "nodeid": "tests/test_dtc.py::test_no_warning_indicator_when_not_configured",
@@ -351,7 +361,17 @@
    ],
    "description": "A pending (unconfirmed) DTC is cleared after a cycle that completes without failure.",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0001
+  },
+  {
+   "nodeid": "tests/test_dtc.py::test_qualified_pass_clears_not_completed_bits",
+   "requirements": [
+    "SYS-001",
+    "SYS-002"
+   ],
+   "description": "A qualified pass from 0x50 gives status 0x00; a qualified failure gives 0x2F (+WIR 0x80 if set).",
+   "outcome": "passed",
+   "duration": 0.0001
   },
   {
    "nodeid": "tests/test_dtc.py::test_snapshot_first_and_latest",
@@ -363,13 +383,22 @@
    "duration": 0.0002
   },
   {
+   "nodeid": "tests/test_dtc.py::test_status_bit_positions",
+   "requirements": [
+    "SYS-001"
+   ],
+   "description": "Status bits sit at the ISO 14229-1 positions: TF 0x01 ... WIR 0x80.",
+   "outcome": "passed",
+   "duration": 0.0001
+  },
+  {
    "nodeid": "tests/test_dtc.py::test_two_cycle_confirmation",
    "requirements": [
     "SYS-003"
    ],
    "description": "cell_undervoltage (confirm_cycles=2) is pending after cycle 1, confirmed in cycle 2.",
    "outcome": "passed",
-   "duration": 0.0003
+   "duration": 0.0002
   },
   {
    "nodeid": "tests/test_dtc.py::test_untested_cycle_does_not_age",
@@ -378,7 +407,7 @@
    ],
    "description": "A cycle where the monitor never ran does not advance aging.",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0001
   },
   {
    "nodeid": "tests/test_dtc.py::test_warning_indicator_heals_after_two_cycles",
@@ -396,7 +425,7 @@
    ],
    "description": "Empty and >4095-byte messages are refused.",
    "outcome": "passed",
-   "duration": 0.003
+   "duration": 0.0031
   },
   {
    "nodeid": "tests/test_isotp.py::test_missing_consecutive_frame_times_out",
@@ -405,7 +434,7 @@
    ],
    "description": "A dropped CF leaves the receiver waiting; it aborts after N_Cr (0.2 s).",
    "outcome": "passed",
-   "duration": 0.4142
+   "duration": 0.416
   },
   {
    "nodeid": "tests/test_isotp.py::test_missing_flow_control_times_out",
@@ -414,7 +443,7 @@
    ],
    "description": "Peer never answers the FF with FC: sender aborts after N_Bs (0.2 s).",
    "outcome": "passed",
-   "duration": 0.2055
+   "duration": 0.2023
   },
   {
    "nodeid": "tests/test_isotp.py::test_multi_frame_roundtrip[300-0]",
@@ -423,7 +452,7 @@
    ],
    "description": "FF + CF segmentation with block size and flow control; frame count matches the formula.",
    "outcome": "passed",
-   "duration": 0.0042
+   "duration": 0.0047
   },
   {
    "nodeid": "tests/test_isotp.py::test_multi_frame_roundtrip[4095-32]",
@@ -432,7 +461,7 @@
    ],
    "description": "FF + CF segmentation with block size and flow control; frame count matches the formula.",
    "outcome": "passed",
-   "duration": 0.0151
+   "duration": 0.0119
   },
   {
    "nodeid": "tests/test_isotp.py::test_multi_frame_roundtrip[4095-8]",
@@ -441,7 +470,7 @@
    ],
    "description": "FF + CF segmentation with block size and flow control; frame count matches the formula.",
    "outcome": "passed",
-   "duration": 0.028
+   "duration": 0.025
   },
   {
    "nodeid": "tests/test_isotp.py::test_multi_frame_roundtrip[62-8]",
@@ -450,7 +479,7 @@
    ],
    "description": "FF + CF segmentation with block size and flow control; frame count matches the formula.",
    "outcome": "passed",
-   "duration": 0.0038
+   "duration": 0.0036
   },
   {
    "nodeid": "tests/test_isotp.py::test_multi_frame_roundtrip[8-8]",
@@ -459,7 +488,7 @@
    ],
    "description": "FF + CF segmentation with block size and flow control; frame count matches the formula.",
    "outcome": "passed",
-   "duration": 0.0046
+   "duration": 0.0036
   },
   {
    "nodeid": "tests/test_isotp.py::test_overflow_flow_control_aborts_sender",
@@ -468,7 +497,7 @@
    ],
    "description": "FC with FlowStatus OVERFLOW aborts the transmission.",
    "outcome": "passed",
-   "duration": 0.0057
+   "duration": 0.0058
   },
   {
    "nodeid": "tests/test_isotp.py::test_single_frame",
@@ -486,7 +515,7 @@
    ],
    "description": "STmin byte encoding: 0x00-0x7F ms, 0xF1-0xF9 x100 us, reserved -> 127 ms.",
    "outcome": "passed",
-   "duration": 0.0004
+   "duration": 0.0005
   },
   {
    "nodeid": "tests/test_isotp.py::test_stmin_respected",
@@ -495,7 +524,7 @@
    ],
    "description": "Receiver STmin of 5 ms spaces 9 CFs by at least 8 x 5 ms.",
    "outcome": "passed",
-   "duration": 0.0475
+   "duration": 0.045
   },
   {
    "nodeid": "tests/test_isotp.py::test_wrong_sequence_number_aborts",
@@ -504,7 +533,7 @@
    ],
    "description": "A CF with a corrupted sequence number aborts reception: nothing is delivered.",
    "outcome": "passed",
-   "duration": 0.304
+   "duration": 0.3032
   },
   {
    "nodeid": "tests/test_j1939.py::test_bam_frames_and_reassembly",
@@ -522,7 +551,7 @@
    ],
    "description": "Out-of-order TP.DT and a T1 (750 ms) gap abort the session.",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0003
   },
   {
    "nodeid": "tests/test_j1939.py::test_dm1_broadcast_with_bam_on_network",
@@ -532,7 +561,7 @@
    ],
    "description": "Two active inverter faults -> DM1 every 1 s via BAM with 50-200 ms TP.DT gaps; EEC1 every 100 ms.",
    "outcome": "passed",
-   "duration": 2.6919
+   "duration": 2.6818
   },
   {
    "nodeid": "tests/test_j1939.py::test_dm1_encoding",
@@ -541,7 +570,7 @@
    ],
    "description": "SPN 520200 FMI 0 OC 3 packs as 08 F0 E0 03 (19-bit SPN, 5-bit FMI); no DTC -> zero DTC.",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0001
   },
   {
    "nodeid": "tests/test_j1939.py::test_parse_identifier[217056256-expected0]",
@@ -550,7 +579,7 @@
    ],
    "description": "29-bit IDs decode to (priority, PGN, SA, DA) for PDU1 and PDU2 formats.",
    "outcome": "passed",
-   "duration": 0.0003
+   "duration": 0.0004
   },
   {
    "nodeid": "tests/test_j1939.py::test_parse_identifier[417988857-expected3]",
@@ -559,7 +588,7 @@
    ],
    "description": "29-bit IDs decode to (priority, PGN, SA, DA) for PDU1 and PDU2 formats.",
    "outcome": "passed",
-   "duration": 0.0004
+   "duration": 0.0002
   },
   {
    "nodeid": "tests/test_j1939.py::test_parse_identifier[419351279-expected1]",
@@ -586,7 +615,7 @@
    ],
    "description": "SPN 190 bytes 4-5 at 0.125 rpm/bit: 0x1F40 -> 1000 rpm; 0xFFFF -> not available.",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0001
   },
   {
    "nodeid": "tests/test_lin.py::test_classic_and_enhanced_checksum",
@@ -604,7 +633,7 @@
    ],
    "description": "Corrupting the checksum of the master's 0x20 command sets the pump's response_error bit.",
    "outcome": "passed",
-   "duration": 0.0004
+   "duration": 0.0003
   },
   {
    "nodeid": "tests/test_lin.py::test_frame_time_and_schedule_slots",
@@ -614,7 +643,7 @@
    ],
    "description": "T_frame_max(8 bytes) at 19.2 kbit/s = 9.04 ms fits the 10 ms schedule slots.",
    "outcome": "passed",
-   "duration": 0.0002
+   "duration": 0.0003
   },
   {
    "nodeid": "tests/test_lin.py::test_node_configuration_read_by_identifier",
@@ -632,7 +661,7 @@
    ],
    "description": "PID parity bits match the LIN 2.x table for representative IDs.",
    "outcome": "passed",
-   "duration": 0.0005
+   "duration": 0.0004
   },
   {
    "nodeid": "tests/test_lin.py::test_protected_identifier[1-193]",
@@ -641,7 +670,7 @@
    ],
    "description": "PID parity bits match the LIN 2.x table for representative IDs.",
    "outcome": "passed",
-   "duration": 0.0005
+   "duration": 0.0003
   },
   {
    "nodeid": "tests/test_lin.py::test_protected_identifier[16-80]",
@@ -677,7 +706,7 @@
    ],
    "description": "PID parity bits match the LIN 2.x table for representative IDs.",
    "outcome": "passed",
-   "duration": 0.0003
+   "duration": 0.0002
   },
   {
    "nodeid": "tests/test_lin.py::test_protected_identifier[61-125]",
@@ -722,7 +751,7 @@
    ],
    "description": "Hot cells (45 degC) make the master command 4000 rpm; the pump speed DID follows.",
    "outcome": "passed",
-   "duration": 0.0025
+   "duration": 0.0019
   },
   {
    "nodeid": "tests/test_lin.py::test_sleep_and_wakeup_without_false_dtc",
@@ -740,7 +769,7 @@
    ],
    "description": "A PID with a flipped parity bit is rejected; IDs above 63 are invalid.",
    "outcome": "passed",
-   "duration": 0.0001
+   "duration": 0.0002
   },
   {
    "nodeid": "tests/test_results_consistency.py::test_candump_log_format",
@@ -758,7 +787,7 @@
    ],
    "description": "Committed summary, per-test results and trace matrix describe the same run; reports exist.",
    "outcome": "passed",
-   "duration": 0.0204
+   "duration": 0.0205
   },
   {
    "nodeid": "tests/test_results_consistency.py::test_doorstop_requirements_all_traced_by_this_suite",
@@ -767,7 +796,7 @@
    ],
    "description": "Every active doorstop requirement is referenced by at least one collected test case.",
    "outcome": "passed",
-   "duration": 0.0266
+   "duration": 0.0221
   },
   {
    "nodeid": "tests/test_results_consistency.py::test_measurements_within_requirement_limits",
@@ -776,7 +805,7 @@
    ],
    "description": "Committed measurements respect the requirement limits (0x78 within P2, DAQ within 10 %, BAM 50-200 ms).",
    "outcome": "passed",
-   "duration": 0.0013
+   "duration": 0.0006
   },
   {
    "nodeid": "tests/test_results_consistency.py::test_readme_results_block_matches_committed_results",
@@ -785,7 +814,7 @@
    ],
    "description": "The generated README results block equals a fresh render from results/*.json.",
    "outcome": "passed",
-   "duration": 0.0009
+   "duration": 0.0006
   },
   {
    "nodeid": "tests/test_scenarios.py::test_aging_and_healing_over_doip",
@@ -796,7 +825,7 @@
    ],
    "description": "Over-temperature removed: WIR heals after 2 clean cycles, CDTC ages out after 3.",
    "outcome": "passed",
-   "duration": 0.3802
+   "duration": 0.4033
   },
   {
    "nodeid": "tests/test_scenarios.py::test_bms_status_timeout_detected_by_inverter",
@@ -805,7 +834,7 @@
    ],
    "description": "BMS stops its 20 ms status frame -> inverter lost_comm_bms within 0.5 s; restored -> TF clears.",
    "outcome": "passed",
-   "duration": 0.4308
+   "duration": 0.4281
   },
   {
    "nodeid": "tests/test_scenarios.py::test_cell_overtemperature_drives_pump_and_dtc",
@@ -814,7 +843,7 @@
    ],
    "description": "Cell at 65 degC -> 9A024B; pump speed DID follows the hotter pack.",
    "outcome": "passed",
-   "duration": 0.3876
+   "duration": 0.3913
   },
   {
    "nodeid": "tests/test_scenarios.py::test_cell_overvoltage_seen_over_doip",
@@ -825,7 +854,7 @@
    ],
    "description": "Cell 7 at 4.31 V -> 9A0117 confirmed with WIR; snapshot shows pack voltage incl. the fault.",
    "outcome": "passed",
-   "duration": 0.1374
+   "duration": 0.1277
   },
   {
    "nodeid": "tests/test_scenarios.py::test_cell_undervoltage_two_cycle_confirmation",
@@ -835,7 +864,7 @@
    ],
    "description": "Cell 2 at 2.5 V: pending in cycle 1, confirmed after the fault repeats in cycle 2.",
    "outcome": "passed",
-   "duration": 0.1661
+   "duration": 0.1293
   },
   {
    "nodeid": "tests/test_scenarios.py::test_clear_over_doip_redetects_active_fault",
@@ -845,7 +874,7 @@
    ],
    "description": "Clear all DTCs over DoIP while the insulation fault persists: it returns after debounce.",
    "outcome": "passed",
-   "duration": 0.1322
+   "duration": 0.1256
   },
   {
    "nodeid": "tests/test_scenarios.py::test_corrupted_can_frame_in_response",
@@ -855,7 +884,7 @@
    ],
    "description": "BMS consecutive frame with a corrupted sequence number: gateway ISO-TP aborts, tester times out.",
    "outcome": "passed",
-   "duration": 0.4848
+   "duration": 0.4744
   },
   {
    "nodeid": "tests/test_scenarios.py::test_insulation_fault_and_measurement_routine",
@@ -865,7 +894,7 @@
    ],
    "description": "Insulation 300 kOhm -> 9A0311; the measurement routine (with 0x78) reports 300 kOhm.",
    "outcome": "passed",
-   "duration": 0.4288
+   "duration": 0.4312
   },
   {
    "nodeid": "tests/test_scenarios.py::test_lin_pump_faults_reach_tester",
@@ -875,7 +904,7 @@
    ],
    "description": "Silent LIN pump and a pump dry-run flag both appear as BMS DTCs read over DoIP.",
    "outcome": "passed",
-   "duration": 0.285
+   "duration": 0.2834
   },
   {
    "nodeid": "tests/test_scenarios.py::test_motor_overtemperature_over_doip",
@@ -885,7 +914,7 @@
    ],
    "description": "Motor forced to 170 degC -> 9B014B with snapshot motor temperature 170.0 degC.",
    "outcome": "passed",
-   "duration": 0.1362
+   "duration": 0.1361
   },
   {
    "nodeid": "tests/test_scenarios.py::test_phase_overcurrent_single_sample",
@@ -894,7 +923,7 @@
    ],
    "description": "Phase U forced to 700 A (limit 600 A, debounce 1) -> 9B0219 confirmed.",
    "outcome": "passed",
-   "duration": 0.0836
+   "duration": 0.0787
   },
   {
    "nodeid": "tests/test_scenarios.py::test_uds_write_of_calibration_limit",
@@ -904,7 +933,7 @@
    ],
    "description": "UDS 0x2E on DID 0x5010 lowers the motor over-temperature limit to 60 degC -> DTC sets.",
    "outcome": "passed",
-   "duration": 0.132
+   "duration": 0.1281
   },
   {
    "nodeid": "tests/test_scenarios.py::test_wrong_key_nrc_forwarded",
@@ -914,7 +943,7 @@
    ],
    "description": "A wrong SecurityAccess key to the inverter over DoIP -> NRC 0x35 forwarded by the gateway.",
    "outcome": "passed",
-   "duration": 0.0844
+   "duration": 0.0773
   },
   {
    "nodeid": "tests/test_uds_services.py::test_clear_dtc_and_redetect",
@@ -923,7 +952,7 @@
    ],
    "description": "Clear all -> 0x54 and status 0x50; a persisting fault is detected again.",
    "outcome": "passed",
-   "duration": 0.0066
+   "duration": 0.0065
   },
   {
    "nodeid": "tests/test_uds_services.py::test_clear_unknown_group",
@@ -932,7 +961,7 @@
    ],
    "description": "Clearing an unknown group -> 0x31; wrong length -> 0x13.",
    "outcome": "passed",
-   "duration": 0.0061
+   "duration": 0.0057
   },
   {
    "nodeid": "tests/test_uds_services.py::test_control_dtc_setting",
@@ -941,7 +970,7 @@
    ],
    "description": "85 02 freezes the fault memory while a fault is injected; 85 01 resumes it.",
    "outcome": "passed",
-   "duration": 0.0066
+   "duration": 0.0064
   },
   {
    "nodeid": "tests/test_uds_services.py::test_dtc_setting_reenabled_on_default_session",
@@ -951,7 +980,7 @@
    ],
    "description": "Returning to the default session turns DTC setting back on.",
    "outcome": "passed",
-   "duration": 0.0062
+   "duration": 0.0059
   },
   {
    "nodeid": "tests/test_uds_services.py::test_ecu_reset",
@@ -960,7 +989,7 @@
    ],
    "description": "11 01 -> 51 01; afterwards default session and locked.",
    "outcome": "passed",
-   "duration": 0.0064
+   "duration": 0.0063
   },
   {
    "nodeid": "tests/test_uds_services.py::test_functional_addressing_suppresses_nrcs",
@@ -969,7 +998,7 @@
    ],
    "description": "Functionally addressed 0x23 / 0x3E 0x01 / unknown DID produce no response at all.",
    "outcome": "passed",
-   "duration": 0.4072
+   "duration": 0.4065
   },
   {
    "nodeid": "tests/test_uds_services.py::test_programming_session_only_from_extended",
@@ -978,7 +1007,7 @@
    ],
    "description": "Default -> programming is refused with 0x7E; extended -> programming is accepted.",
    "outcome": "passed",
-   "duration": 0.0063
+   "duration": 0.0057
   },
   {
    "nodeid": "tests/test_uds_services.py::test_read_did_errors",
@@ -987,7 +1016,7 @@
    ],
    "description": "Unknown DID -> 0x31; odd length -> 0x13; unknown DIDs are skipped if one is known.",
    "outcome": "passed",
-   "duration": 0.0065
+   "duration": 0.0062
   },
   {
    "nodeid": "tests/test_uds_services.py::test_read_dtc_count_and_list",
@@ -996,7 +1025,7 @@
    ],
    "description": "After an injected over-temperature: count(0x08)=1 and list(0x09) contains 9A024B status 0x2F|WIR.",
    "outcome": "passed",
-   "duration": 0.0065
+   "duration": 0.0061
   },
   {
    "nodeid": "tests/test_uds_services.py::test_read_dtc_info_errors",
@@ -1005,7 +1034,7 @@
    ],
    "description": "Unknown DTC / record -> 0x31; unsupported sub-function -> 0x12; bad length -> 0x13.",
    "outcome": "passed",
-   "duration": 0.0071
+   "duration": 0.0065
   },
   {
    "nodeid": "tests/test_uds_services.py::test_read_extended_data",
@@ -1015,7 +1044,7 @@
    ],
    "description": "0x19 0x06 0xFF returns occurrence 1, aging 0, FDC 127.",
    "outcome": "passed",
-   "duration": 0.0063
+   "duration": 0.0057
   },
   {
    "nodeid": "tests/test_uds_services.py::test_read_identification_dids",
@@ -1024,7 +1053,7 @@
    ],
    "description": "VIN, serial and software version decode to the configured strings.",
    "outcome": "passed",
-   "duration": 0.0062
+   "duration": 0.0064
   },
   {
    "nodeid": "tests/test_uds_services.py::test_read_multiple_dids_multi_frame",
@@ -1044,16 +1073,16 @@
    ],
    "description": "0x19 0x04 returns record 0x01 with the 3 snapshot DIDs captured at failure time.",
    "outcome": "passed",
-   "duration": 0.0062
+   "duration": 0.0059
   },
   {
    "nodeid": "tests/test_uds_services.py::test_response_pending_repeated_before_p2star",
    "requirements": [
     "SYS-017"
    ],
-   "description": "With P2* = 0.1 s a 300 ms routine gets at least 3 x 0x78 spaced < P2*.",
+   "description": "With P2* = 0.2 s a 300 ms routine gets at least 2 x 0x78 spaced < P2* (repeat at 0.8 x P2*).",
    "outcome": "passed",
-   "duration": 0.3064
+   "duration": 0.3059
   },
   {
    "nodeid": "tests/test_uds_services.py::test_routine_preconditions",
@@ -1062,7 +1091,7 @@
    ],
    "description": "Default session -> 0x7F; security-protected routine locked -> 0x33; results first -> 0x24.",
    "outcome": "passed",
-   "duration": 0.1314
+   "duration": 0.1301
   },
   {
    "nodeid": "tests/test_uds_services.py::test_routine_start_stop",
@@ -1071,7 +1100,7 @@
    ],
    "description": "Cell balancing: start -> 71 01, stop -> 71 02, second stop -> 0x24.",
    "outcome": "passed",
-   "duration": 0.0065
+   "duration": 0.0064
   },
   {
    "nodeid": "tests/test_uds_services.py::test_routine_with_response_pending",
@@ -1081,7 +1110,7 @@
    ],
    "description": "Insulation measurement (300 ms) -> 0x78 within P2 (50 ms), final 71 01 0201 00 07D0.",
    "outcome": "passed",
-   "duration": 0.3063
+   "duration": 0.3059
   },
   {
    "nodeid": "tests/test_uds_services.py::test_s3_timeout_returns_to_default_and_relocks",
@@ -1090,7 +1119,7 @@
    ],
    "description": "With S3 = 0.3 s and no traffic the session falls back to default and security re-locks.",
    "outcome": "passed",
-   "duration": 0.4566
+   "duration": 0.4565
   },
   {
    "nodeid": "tests/test_uds_services.py::test_security_invalid_key_attempts_and_delay",
@@ -1099,7 +1128,7 @@
    ],
    "description": "Wrong key -> 0x35, 0x35, then 0x36; requestSeed during delay -> 0x37; after delay OK.",
    "outcome": "passed",
-   "duration": 0.3578
+   "duration": 0.3569
   },
   {
    "nodeid": "tests/test_uds_services.py::test_security_sequence_and_session_errors",
@@ -1117,7 +1146,7 @@
    ],
    "description": "requestSeed -> 4-byte seed; sendKey(demo_key) -> 67 02; second requestSeed -> zero seed.",
    "outcome": "passed",
-   "duration": 0.0066
+   "duration": 0.0061
   },
   {
    "nodeid": "tests/test_uds_services.py::test_session_change_relocks_security",
@@ -1127,7 +1156,7 @@
    ],
    "description": "Changing session locks security again.",
    "outcome": "passed",
-   "duration": 0.0062
+   "duration": 0.0061
   },
   {
    "nodeid": "tests/test_uds_services.py::test_session_control_bad_subfunction_and_length",
@@ -1137,7 +1166,7 @@
    ],
    "description": "Unknown session 0x05 -> 0x12, extra byte -> 0x13.",
    "outcome": "passed",
-   "duration": 0.0061
+   "duration": 0.0057
   },
   {
    "nodeid": "tests/test_uds_services.py::test_session_control_timing_parameters",
@@ -1146,7 +1175,7 @@
    ],
    "description": "0x10 0x03 -> 50 03 00 32 01 F4 (P2 = 50 ms, P2* = 5000 ms in 10 ms units).",
    "outcome": "passed",
-   "duration": 0.0063
+   "duration": 0.0061
   },
   {
    "nodeid": "tests/test_uds_services.py::test_tester_present",
@@ -1155,7 +1184,7 @@
    ],
    "description": "3E 00 -> 7E 00; 3E 80 -> no response; 3E 01 -> 0x12.",
    "outcome": "passed",
-   "duration": 0.1563
+   "duration": 0.156
   },
   {
    "nodeid": "tests/test_uds_services.py::test_tester_present_keeps_session_alive",
@@ -1163,9 +1192,9 @@
     "SYS-010",
     "SYS-018"
    ],
-   "description": "TesterPresent (suppressed) every 0.1 s keeps the extended session for 0.8 s > S3.",
+   "description": "TesterPresent (suppressed) every 0.05 s keeps the extended session for 0.8 s > S3 (0.3 s).",
    "outcome": "passed",
-   "duration": 2.0075
+   "duration": 3.2094
   },
   {
    "nodeid": "tests/test_uds_services.py::test_unsupported_service",
@@ -1174,7 +1203,7 @@
    ],
    "description": "SID 0x23 (not implemented) -> 0x11.",
    "outcome": "passed",
-   "duration": 0.0059
+   "duration": 0.0058
   },
   {
    "nodeid": "tests/test_uds_services.py::test_write_did_preconditions",
@@ -1183,7 +1212,7 @@
    ],
    "description": "Default session -> 0x7F; extended but locked -> 0x33; read-only -> 0x31; bad length -> 0x13.",
    "outcome": "passed",
-   "duration": 0.0081
+   "duration": 0.0075
   },
   {
    "nodeid": "tests/test_uds_services.py::test_write_limit_changes_monitor",
@@ -1193,7 +1222,7 @@
    ],
    "description": "Lowering the OV limit to 3.65 V makes healthy 3.70 V cells fail the over-voltage monitor.",
    "outcome": "passed",
-   "duration": 0.0064
+   "duration": 0.0062
   },
   {
    "nodeid": "tests/test_xcp.py::test_calibration_changes_dtc_threshold",
@@ -1212,16 +1241,16 @@
    ],
    "description": "CONNECT returns CAL/PAG + DAQ resources, Intel byte order, MAX_CTO 255 / MAX_DTO 1024.",
    "outcome": "passed",
-   "duration": 0.0627
+   "duration": 0.0622
   },
   {
    "nodeid": "tests/test_xcp.py::test_daq_prescaler",
    "requirements": [
     "SYS-032"
    ],
-   "description": "Prescaler 5 on the 10 ms event gives a 50 ms period.",
+   "description": "Prescaler 5 on the 10 ms event: one DTO per 5 events, median period 50 ms.",
    "outcome": "passed",
-   "duration": 1.063
+   "duration": 2.2646
   },
   {
    "nodeid": "tests/test_xcp.py::test_daq_processor_and_event_info",
@@ -1230,16 +1259,16 @@
    ],
    "description": "Dynamic DAQ, timestamps supported, 2 event channels (10 ms, 100 ms).",
    "outcome": "passed",
-   "duration": 0.0618
+   "duration": 0.0622
   },
   {
    "nodeid": "tests/test_xcp.py::test_daq_rates",
    "requirements": [
     "SYS-032"
    ],
-   "description": "10 ms and 100 ms DAQ lists for 2 s: mean period within 10 % of nominal, no lost packets.",
+   "description": "10 ms and 100 ms DAQ lists for 2 s: median period within 10 % of nominal, no lost packets.",
    "outcome": "passed",
-   "duration": 2.1205
+   "duration": 2.2765
   },
   {
    "nodeid": "tests/test_xcp.py::test_daq_sequence_errors",
@@ -1248,7 +1277,7 @@
    ],
    "description": "ALLOC_ODT before ALLOC_DAQ -> ERR_SEQUENCE; WRITE_DAQ outside memory -> ERR_OUT_OF_RANGE.",
    "outcome": "passed",
-   "duration": 0.0627
+   "duration": 0.0631
   },
   {
    "nodeid": "tests/test_xcp.py::test_disconnected_slave_ignores_commands",
@@ -1257,7 +1286,7 @@
    ],
    "description": "Before CONNECT (and after DISCONNECT) the slave does not answer other commands.",
    "outcome": "passed",
-   "duration": 0.4642
+   "duration": 0.4628
   },
   {
    "nodeid": "tests/test_xcp.py::test_download_outside_calibration_is_write_protected",
@@ -1266,7 +1295,16 @@
    ],
    "description": "DOWNLOAD into measurement RAM (0x1000) -> ERR_WRITE_PROTECTED; memory unchanged.",
    "outcome": "passed",
-   "duration": 0.0617
+   "duration": 0.062
+  },
+  {
+   "nodeid": "tests/test_xcp.py::test_first_pid_counts_odts_of_previous_lists",
+   "requirements": [
+    "SYS-032"
+   ],
+   "description": "With 2 ODTs in DAQ list 0, list 1 starts at absolute ODT number (PID) 2.",
+   "outcome": "passed",
+   "duration": 0.0607
   },
   {
    "nodeid": "tests/test_xcp.py::test_pyxcp_master_interoperability",
@@ -1277,7 +1315,7 @@
    ],
    "description": "The open-source pyxcp master connects, reads status, SHORT_UPLOADs and DOWNLOADs a calibration.",
    "outcome": "passed",
-   "duration": 0.1617
+   "duration": 0.1667
   },
   {
    "nodeid": "tests/test_xcp.py::test_short_upload_and_upload_measurements",
@@ -1286,7 +1324,7 @@
    ],
    "description": "SHORT_UPLOAD and SET_MTA+UPLOAD read the live memory image.",
    "outcome": "passed",
-   "duration": 0.0629
+   "duration": 0.0625
   },
   {
    "nodeid": "tests/test_xcp.py::test_unknown_command",
@@ -1295,7 +1333,7 @@
    ],
    "description": "An unimplemented command (0xD2 PROGRAM_START) -> ERR_CMD_UNKNOWN.",
    "outcome": "passed",
-   "duration": 0.0621
+   "duration": 0.0614
   },
   {
    "nodeid": "tests/test_xcp.py::test_upload_out_of_range",
@@ -1304,7 +1342,7 @@
    ],
    "description": "Addresses outside 0x1000..0x2FFF -> ERR_OUT_OF_RANGE.",
    "outcome": "passed",
-   "duration": 0.0621
+   "duration": 0.062
   }
  ]
 }

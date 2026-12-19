@@ -2,9 +2,9 @@
  "requirements": 40,
  "requirements_covered": 40,
  "requirements_passed": 40,
- "tests": 141,
- "tests_passed": 141,
- "links": 175,
+ "tests": 145,
+ "tests_passed": 145,
+ "links": 181,
  "untraced_requirements": [],
  "unverified_requirements": [],
  "orphan_tests": [],
@@ -13,11 +13,14 @@
  "matrix": {
   "SYS-001": [
    "tests/test_dtc.py::test_clear_all_and_single",
-   "tests/test_dtc.py::test_initial_status_is_0x50"
+   "tests/test_dtc.py::test_initial_status_is_0x50",
+   "tests/test_dtc.py::test_qualified_pass_clears_not_completed_bits",
+   "tests/test_dtc.py::test_status_bit_positions"
   ],
   "SYS-002": [
    "tests/test_dtc.py::test_debounce_glitch_does_not_set_tf",
-   "tests/test_dtc.py::test_debounce_threshold_sets_failed_pending_and_confirmed"
+   "tests/test_dtc.py::test_debounce_threshold_sets_failed_pending_and_confirmed",
+   "tests/test_dtc.py::test_qualified_pass_clears_not_completed_bits"
   ],
   "SYS-003": [
    "tests/test_dtc.py::test_debounce_threshold_sets_failed_pending_and_confirmed",
@@ -154,12 +157,14 @@
   "SYS-025": [
    "tests/test_doip.py::test_activation_sa_different_from_registered",
    "tests/test_doip.py::test_diag_before_activation_is_refused",
+   "tests/test_doip.py::test_protocol_values_match_iso_13400_2",
    "tests/test_doip.py::test_routing_activation_codes"
   ],
   "SYS-026": [
    "tests/test_doip.py::test_ack_precedes_routed_response",
    "tests/test_doip.py::test_entity_status_and_power_mode",
    "tests/test_doip.py::test_nack_raises_in_uds_transport",
+   "tests/test_doip.py::test_protocol_values_match_iso_13400_2",
    "tests/test_doip.py::test_tcp_header_errors",
    "tests/test_doip.py::test_udp_header_errors",
    "tests/test_doip.py::test_unknown_target_address"
@@ -204,7 +209,8 @@
    "tests/test_xcp.py::test_daq_prescaler",
    "tests/test_xcp.py::test_daq_processor_and_event_info",
    "tests/test_xcp.py::test_daq_rates",
-   "tests/test_xcp.py::test_daq_sequence_errors"
+   "tests/test_xcp.py::test_daq_sequence_errors",
+   "tests/test_xcp.py::test_first_pid_counts_odts_of_previous_lists"
   ],
   "SYS-033": [
    "tests/test_lin.py::test_classic_and_enhanced_checksum",

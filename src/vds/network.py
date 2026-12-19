@@ -41,7 +41,7 @@ class NetworkConfig:
     alive_check_timeout: float = 0.5
     enable_xcp: bool = True
     enable_j1939: bool = True
-    bam_gap: float = 0.050
+    bam_gap: float = 0.060
     gateway_p2: float = 0.150
 
 

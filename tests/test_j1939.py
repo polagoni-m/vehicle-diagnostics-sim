@@ -85,7 +85,7 @@ def test_bam_receiver_errors():
     rx.feed(*frames[0], 1.0)
     rx.feed(*frames[1], 1.05)
     assert rx.feed(*frames[2], 2.0) is None
-    assert "T1 timeout" in rx.errors
+    assert any(e.startswith("T1 timeout") for e in rx.errors)
 
 
 @pytest.mark.req("SYS-039", "SYS-037")
@@ -93,7 +93,7 @@ def test_dm1_broadcast_with_bam_on_network(net):
     """Two active inverter faults -> DM1 every 1 s via BAM with 50-200 ms TP.DT gaps; EEC1 every 100 ms."""
     listener = CanNode(net.j1939_channel, "j1939-listener")
     frames = []
-    listener.add_any_handler(lambda m: frames.append((m.timestamp, m.arbitration_id, bytes(m.data))))
+    listener.add_any_handler(lambda m: frames.append((time.monotonic(), m.arbitration_id, bytes(m.data))))
     listener.start()
     net.inverter.force_motor_temp = 180.0
     net.inverter.force_phase_current = 900.0

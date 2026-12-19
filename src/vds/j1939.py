@@ -26,7 +26,7 @@ PGN_TP_DT = 0xEB00  # 60160
 PGN_EEC1 = 0xF004  # 61444
 GLOBAL = 0xFF
 BAM_CONTROL = 32
-BAM_GAP_S = 0.050  # minimum gap between TP.DT packets; the spec range is 50..200 ms
+BAM_GAP_S = 0.060  # TP.DT spacing; spec range 50..200 ms, 10 ms margin for host scheduling jitter
 T1_S = 0.750  # receiver timeout between TP.DT packets
 
 
@@ -147,7 +147,7 @@ class BamReceiver:
         if pgn == PGN_TP_DT and sa in self.sessions:
             s = self.sessions[sa]
             if t - s["t"][-1] > T1_S:
-                self.errors.append("T1 timeout")
+                self.errors.append(f"T1 timeout ({t - s['t'][-1]:.3f} s)")
                 del self.sessions[sa]
                 return None
             if data[0] != s["next"]:

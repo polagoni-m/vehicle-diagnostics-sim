@@ -60,11 +60,11 @@ snapshot and extended data, or the NRC, as read back through the gateway. Each t
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 
-pytest -q                                          # all diagnostic test cases (~25 s)
+pytest -q                                          # all diagnostic test cases
 pytest -q --vds-results /tmp/run.json && \
   python tools/trace_check.py --results /tmp/run.json --out-dir /tmp   # requirement trace check
 doorstop                                           # validate the requirements tree
-python tools/measure.py --quick --out /tmp/m.json  # timing measurements (full run: ~1 min)
+python tools/measure.py --quick --out /tmp/m.json  # timing measurements (drop --quick for the full run)
 python tools/session_log.py --out-dir /tmp         # scripted DoIP session + candump log
 bash tools/regenerate_results.sh                   # regenerate results/ and the README block
 ```
@@ -157,8 +157,8 @@ Host: Python 3.12.3, Linux, 12 logical CPUs. Simulation tick overruns during the
 - **Gateway lost-communication logic ignores suppressed requests** (0x3E 0x80 and other
   suppressPosRsp requests stay silent by design and must not set a DTC).
 - **BAM packets 60 ms apart, not 50 ms.** With the sender sleeping exactly the 50 ms minimum, a
-  listener once observed a 49.97 ms TP.DT gap (receive-side scheduling jitter), so the nominal
-  gap now has a 10 ms margin inside the 50-200 ms window.
+  listener once observed a TP.DT gap just under 50 ms (receive-side scheduling jitter), so the
+  nominal gap now has a 10 ms margin inside the 50-200 ms window.
 - **XCP memory image instead of variables.** Inverter signals live in a little-endian byte image,
   so UDS DID 0x5010 and XCP DOWNLOAD to 0x2000 change the same calibration value.
 - **Own XCP master plus pyxcp.** DAQ timing is measured with the small master in this repo;

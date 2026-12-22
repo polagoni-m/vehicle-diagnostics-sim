@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/polagoni-m/vehicle-diagnostics-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/polagoni-m/vehicle-diagnostics-sim/actions/workflows/ci.yml)
 
+![Scripted DoIP/UDS session over the simulated gateway](docs/media/demo.gif)
+
+*Replay of the committed scripted DoIP session (`results/session_transcript.md`, `results/session.candump.log`): 10 UDS requests through the simulated gateway and the 27 CAN frames on the python-can virtual bus, slowed 10x (simulation)*
+
 A software-only EV diagnostic network (battery management system, traction inverter, central
 gateway) with UDS over ISO-TP/CAN and DoIP, XCP on Ethernet, a LIN 2.x sub-bus and a J1939 DM1
 broadcaster, verified by fault-injection test cases traced to doorstop requirements.

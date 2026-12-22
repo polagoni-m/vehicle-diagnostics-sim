@@ -45,3 +45,47 @@ def test_did_codec_clamps_and_checks_length():
     assert soc.encode(500) == b"\xff"
     with pytest.raises(ValueError):
         soc.decode(b"\x00\x00")
+
+
+def _write_desc(tmp_path, mutate):
+    """Copy the shipped description with the BMS entry changed by ``mutate`` and return its path."""
+    import yaml
+
+    raw = yaml.safe_load(description.DEFAULT_PATH.read_text())
+    mutate(raw["ecus"]["bms"])
+    path = tmp_path / "desc.yaml"
+    path.write_text(yaml.safe_dump(raw))
+    return path
+
+
+@pytest.mark.req("SYS-012")
+def test_description_rejects_duplicate_did(tmp_path):
+    """A DID defined twice for one ECU is a load error, not a silent override."""
+    path = _write_desc(tmp_path, lambda e: e.setdefault("extra_dids", []).append(dict(e["dids"][0])))
+    with pytest.raises(ValueError, match="duplicate DID"):
+        description.load(path)
+
+
+@pytest.mark.req("SYS-012", "SYS-006")
+def test_description_rejects_undefined_snapshot_did(tmp_path):
+    """A DTC whose snapshot record names an undefined DID is a load error."""
+    path = _write_desc(tmp_path, lambda e: e["dtcs"][0].setdefault("snapshot_dids", []).append(0xBEEF))
+    with pytest.raises(ValueError, match="snapshot DID 0xbeef"):
+        description.load(path)
+
+
+@pytest.mark.req("SYS-012")
+def test_bytes_and_array_codecs_check_length():
+    """Raw-bytes DIDs pass through unchanged; wrong byte or value counts raise; unknown names raise KeyError."""
+    bms = DESC.ecus["bms"]
+    date = bms.dids[0xF199]
+    assert date.decode(date.encode(b"\x26\x12\x22\x01")) == b"\x26\x12\x22\x01"
+    with pytest.raises(ValueError):
+        date.encode(b"\x26\x12")
+    with pytest.raises(ValueError):
+        bms.dids[0x4003].encode([3.7] * 15)
+    assert bms.did_by_name("soc").id == 0x4002
+    with pytest.raises(KeyError):
+        bms.did_by_name("no_such_did")
+    with pytest.raises(KeyError):
+        bms.dtc_by_name("no_such_dtc")

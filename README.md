@@ -139,6 +139,10 @@ Host: Python 3.12.3, Linux, 12 logical CPUs. Simulation tick overruns during the
 
 <!-- RESULTS:END -->
 
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): architecture walk-through, the equations the code uses, design choices and where each number comes from.
+
 ## Design decisions and trade-offs
 
 - **One description file.** DID layouts, DTC parameters and routines live in YAML, so the

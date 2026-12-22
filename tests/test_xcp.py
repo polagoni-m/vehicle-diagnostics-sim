@@ -234,3 +234,68 @@ def test_pyxcp_master_interoperability(rig):
         x.download(struct.pack("<f", 550.0))
         x.disconnect()
     assert inv.get("cal_overcurrent_limit") == 550.0
+
+
+def xcp_err(m, *payload):
+    with pytest.raises(XcpError) as e:
+        m.command(*payload)
+    return e.value.code
+
+
+@pytest.mark.req("SYS-030", "SYS-031")
+def test_transfer_size_and_syntax_errors(rig):
+    """UPLOAD / SHORT_UPLOAD above MAX_CTO-1 -> OUT_OF_RANGE; short DOWNLOAD or truncated UPLOAD -> CMD_SYNTAX."""
+    inv, _, m = rig
+    m.connect()
+    m.set_mta(0x1000)
+    assert xcp_err(m, X.UPLOAD, 255) == X.ERR_OUT_OF_RANGE
+    assert xcp_err(m, X.SHORT_UPLOAD, 255, 0, 0, (0x1000).to_bytes(4, "little")) == X.ERR_OUT_OF_RANGE
+    assert len(m.command(X.UPLOAD, 254)) == 254
+    assert xcp_err(m, X.UPLOAD) == X.ERR_CMD_SYNTAX
+    before = inv.read_mem(0x2000, 4)
+    m.set_mta(0x2000)
+    assert xcp_err(m, X.DOWNLOAD, 4, b"\x00\x00") == X.ERR_CMD_SYNTAX
+    assert inv.read_mem(0x2000, 4) == before
+
+
+@pytest.mark.req("SYS-032")
+def test_daq_configuration_errors(rig):
+    """Dynamic DAQ rejects out-of-order, out-of-range and oversized configuration steps."""
+    _, slave, m = rig
+    m.connect()
+    assert (
+        xcp_err(m, X.WRITE_DAQ, 0xFF, 4, 0, (0x1000).to_bytes(4, "little")) == X.ERR_SEQUENCE
+    )  # no SET_DAQ_PTR
+    m.command(X.FREE_DAQ)
+    m.command(X.ALLOC_DAQ, 0, b"\x01\x00")
+    assert xcp_err(m, X.ALLOC_DAQ, 0, b"\x01\x00") == X.ERR_SEQUENCE
+    assert xcp_err(m, X.ALLOC_ODT, 0, b"\x01\x00", 1) == X.ERR_OUT_OF_RANGE  # list 1 does not exist
+    m.command(X.ALLOC_ODT, 0, b"\x00\x00", 1)
+    assert xcp_err(m, X.ALLOC_ODT_ENTRY, 0, b"\x00\x00", 1, 4) == X.ERR_OUT_OF_RANGE  # ODT 1 does not exist
+    m.command(X.ALLOC_ODT_ENTRY, 0, b"\x00\x00", 0, 5)
+    assert xcp_err(m, X.SET_DAQ_PTR, 0, b"\x00\x00", 0, 5) == X.ERR_OUT_OF_RANGE
+    m.command(X.SET_DAQ_PTR, 0, b"\x00\x00", 0, 0)
+    for addr in (0x1000, 0x1100, 0x1200):
+        m.command(X.WRITE_DAQ, 0xFF, 255, 0, addr.to_bytes(4, "little"))
+    # PID + 4-byte timestamp + 4 x 255 bytes = 1025 > MAX_DTO (1024)
+    assert xcp_err(m, X.WRITE_DAQ, 0xFF, 255, 0, (0x1300).to_bytes(4, "little")) == X.ERR_DAQ_CONFIG
+    assert slave.daq[0].odts[0][3] == (0, 0)  # the rejected entry is not kept
+    m.command(X.WRITE_DAQ, 0xFF, 254, 0, (0x1300).to_bytes(4, "little"))  # exactly 1024 fits
+    m.command(X.WRITE_DAQ, 0xFF, 0, 0, (0x1400).to_bytes(4, "little"))
+    assert xcp_err(m, X.WRITE_DAQ, 0xFF, 1, 0, (0x1400).to_bytes(4, "little")) == X.ERR_OUT_OF_RANGE
+    assert xcp_err(m, X.SET_DAQ_LIST_MODE, 0x10, b"\x00\x00", b"\x02\x00", 1, 0) == X.ERR_OUT_OF_RANGE
+    assert xcp_err(m, X.START_STOP_DAQ_LIST, 3, b"\x00\x00") == X.ERR_MODE_NOT_VALID
+    assert xcp_err(m, X.GET_DAQ_EVENT_INFO, 0, b"\x02\x00") == X.ERR_OUT_OF_RANGE
+    assert not slave.daq[0].running
+
+
+@pytest.mark.req("SYS-032")
+def test_daq_resolution_and_clock(rig):
+    """Resolution info reports a 4-byte, 1 us timestamp; GET_DAQ_CLOCK advances with host time."""
+    _, _, m = rig
+    m.connect()
+    assert m.command(X.GET_DAQ_RESOLUTION_INFO)[4] == 0x34
+    t1 = int.from_bytes(m.command(X.GET_DAQ_CLOCK)[3:7], "little")
+    time.sleep(0.05)
+    t2 = int.from_bytes(m.command(X.GET_DAQ_CLOCK)[3:7], "little")
+    assert 40_000 <= (t2 - t1) & 0xFFFFFFFF < 1_000_000

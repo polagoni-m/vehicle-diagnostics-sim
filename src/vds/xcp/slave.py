@@ -246,10 +246,10 @@ class XcpSlave:
             d = self.daq[li]
             if entry >= len(d.odts[odt]):
                 raise _XcpErr(X.ERR_OUT_OF_RANGE)
+            others = sum(s for i, (_, s) in enumerate(d.odts[odt]) if i != entry)
+            if others + size + 1 + (4 if odt == 0 else 0) > MAX_DTO:
+                raise _XcpErr(X.ERR_DAQ_CONFIG)  # the rejected entry is not stored
             d.odts[odt][entry] = (addr, size)
-            payload = sum(s for _, s in d.odts[odt]) + 1 + (4 if odt == 0 else 0)
-            if payload > MAX_DTO:
-                raise _XcpErr(X.ERR_DAQ_CONFIG)
             self.ptr = (li, odt, entry + 1)
             return ok
         if cmd == X.SET_DAQ_LIST_MODE:

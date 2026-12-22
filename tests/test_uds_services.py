@@ -415,3 +415,70 @@ def test_dtc_setting_reenabled_on_default_session(bms):
     c.request(b"\x85\x02")
     c.session(0x01)
     assert ecu.dtc.setting_enabled
+
+
+# ------------------------------------------------------ length / sub-function
+@pytest.mark.req("SYS-013")
+def test_write_and_read_back_bytes_did(bms):
+    """Programming date F199 (raw 4 bytes, security 0x01) is written and read back unchanged."""
+    ecu, _, c = bms
+    assert c.read_did(0xF199) == bytes([0x26, 0x12, 0x01, 0x00])
+    c.session(0x03)
+    c.unlock()
+    assert c.write_did(0xF199, b"\x26\x12\x22\x01").data == b"\x6e\xf1\x99"
+    assert c.read_did(0xF199) == b"\x26\x12\x22\x01"
+    assert ecu.v["programming_date"] == b"\x26\x12\x22\x01"
+    assert nrc(c, b"\x2e\xf1\x99\x01\x02\x03") == 0x13
+
+
+@pytest.mark.req("SYS-011", "SYS-019")
+def test_security_send_key_format_errors(bms):
+    """sendKey for an unsupported level -> 0x12; key of the wrong length -> 0x13; a valid key still unlocks."""
+    _, server, c = bms
+    c.session(0x03)
+    c.request(b"\x27\x01")
+    assert nrc(c, b"\x27\x04\x00\x00\x00\x00") == 0x12
+    assert nrc(c, b"\x27\x02\x00\x00") == 0x13
+    assert server.unlocked == 0 and server.failed_attempts == 0  # malformed keys do not count
+    c.unlock()
+    assert server.unlocked == 1
+
+
+@pytest.mark.req("SYS-018", "SYS-019")
+def test_tester_present_length_errors(bms):
+    """3E without a sub-function or with an extra byte -> 0x13."""
+    _, _, c = bms
+    assert nrc(c, b"\x3e") == 0x13
+    assert nrc(c, b"\x3e\x00\x00") == 0x13
+    assert c.tester_present().data == b"\x7e\x00"
+
+
+@pytest.mark.req("SYS-020", "SYS-019")
+def test_ecu_reset_length_error_keeps_session(bms):
+    """11 01 with an extra byte -> 0x13 and the ECU is not reset."""
+    ecu, server, c = bms
+    c.session(0x03)
+    assert nrc(c, b"\x11\x01\x00") == 0x13
+    assert server.session == 0x03 and ecu.reset_count == 0
+
+
+@pytest.mark.req("SYS-021", "SYS-019")
+def test_control_dtc_setting_subfunctions(bms):
+    """85 03 -> 0x12; 85 82 (suppressPosRsp) switches DTC setting off without a response."""
+    ecu, _, c = bms
+    c.session(0x03)
+    assert nrc(c, b"\x85\x03") == 0x12
+    assert ecu.dtc.setting_enabled
+    assert c.request(b"\x85\x82", expect_response=False) is None
+    assert not ecu.dtc.setting_enabled
+    c.request(b"\x85\x01")
+    assert ecu.dtc.setting_enabled
+
+
+@pytest.mark.req("SYS-014", "SYS-019")
+def test_read_dtc_info_length_errors(bms):
+    """19 without a sub-function, or 19 01 without a status mask -> 0x13."""
+    _, _, c = bms
+    assert nrc(c, b"\x19") == 0x13
+    assert nrc(c, b"\x19\x01") == 0x13
+    assert nrc(c, b"\x19\x02\xff\x00") == 0x13

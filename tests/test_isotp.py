@@ -135,3 +135,66 @@ def test_length_limits(link):
         ta.send(b"")
     with pytest.raises(IsoTpError):
         ta.send(bytes(4096))
+
+
+def fc_frames(tb, *flow_status):
+    """FC override that sends one flow control frame per given FlowStatus (0 CTS, 1 WAIT)."""
+
+    def override():
+        for fs in flow_status[:-1]:
+            tb._tx(bytes([0x30 | fs, 0, 0]))
+        return bytes([0x30 | flow_status[-1], 0, 0])
+
+    return override
+
+
+@pytest.mark.req("SYS-022")
+def test_flow_control_wait_then_continue(link):
+    """Receiver answers the FF with two FC WAIT frames, then CTS: the sender waits and completes."""
+    a, b, ta, tb = link
+    tb.fc_override = fc_frames(tb, 1, 1, 0)
+    payload = bytes(range(40))
+    ta.send(payload)
+    assert tb.recv(1.0) == payload
+    assert b.tx_count == 3 and ta.errors == []
+
+
+@pytest.mark.req("SYS-023")
+def test_too_many_flow_control_waits_abort(link):
+    """More consecutive FC WAIT frames than max_wait_frames (2) abort the transmission."""
+    a, b, ta, tb = link
+    ta.p.max_wait_frames = 2
+    tb.fc_override = fc_frames(tb, 1, 1, 1)
+    with pytest.raises(IsoTpError, match="WAIT"):
+        ta.send(bytes(30))
+    assert a.tx_count == 1  # only the first frame went out
+    assert tb.recv(0.3) is None
+
+
+@pytest.mark.req("SYS-023")
+def test_new_frame_interrupts_reception(link):
+    """An SF or a new FF during a multi-frame reception replaces it (N_UNEXP_PDU); FF < 8 bytes is ignored."""
+    a, b, ta, tb = link
+    pad = b"\xcc" * 8
+
+    def raw(data):
+        a.send(0x7E1, (bytes(data) + pad)[:8])
+        time.sleep(0.02)
+
+    raw([0x10, 20, 1, 2, 3, 4, 5, 6])  # FF of 20 bytes, then an SF instead of the CFs
+    raw([0x03, 0x22, 0xF1, 0x90])
+    assert tb.recv(0.5) == b"\x22\xf1\x90"
+    assert tb.errors.count("N_UNEXP_PDU") == 1
+
+    raw([0x10, 20, 9, 9, 9, 9, 9, 9])  # abandoned FF
+    raw([0x10, 10, 0, 1, 2, 3, 4, 5])  # new FF of 10 bytes
+    raw([0x21, 6, 7, 8, 9])
+    assert tb.recv(0.5) == bytes(range(10))
+    assert tb.errors.count("N_UNEXP_PDU") == 2
+
+    fc_before = b.tx_count
+    raw([0x10, 5, 1, 2, 3, 4, 5, 0])  # FF length below 8 is not a valid multi-frame message
+    assert b.tx_count == fc_before and tb.recv(0.1) is None
+
+    ta.send(bytes(30))  # stale FCs from the injected FFs do not disturb a real transfer
+    assert tb.recv(1.0) == bytes(30)

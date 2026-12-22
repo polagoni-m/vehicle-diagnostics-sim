@@ -1,12 +1,12 @@
 {
- "total": 145,
- "passed": 145,
+ "total": 160,
+ "passed": 160,
  "failed": 0,
  "skipped": 0,
  "suites": {
   "test_description.py": {
-   "passed": 8,
-   "total": 8
+   "passed": 11,
+   "total": 11
   },
   "test_doip.py": {
    "passed": 20,
@@ -17,8 +17,8 @@
    "total": 17
   },
   "test_isotp.py": {
-   "passed": 13,
-   "total": 13
+   "passed": 16,
+   "total": 16
   },
   "test_j1939.py": {
    "passed": 9,
@@ -37,14 +37,14 @@
    "total": 13
   },
   "test_uds_services.py": {
-   "passed": 30,
-   "total": 30
+   "passed": 36,
+   "total": 36
   },
   "test_xcp.py": {
-   "passed": 13,
-   "total": 13
+   "passed": 16,
+   "total": 16
   }
  },
  "python": "3.12.3",
- "suite_wall_time_s": 23.72
+ "suite_wall_time_s": 26.58
 }

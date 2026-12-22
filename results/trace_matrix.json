@@ -2,9 +2,9 @@
  "requirements": 40,
  "requirements_covered": 40,
  "requirements_passed": 40,
- "tests": 145,
- "tests_passed": 145,
- "links": 181,
+ "tests": 160,
+ "tests_passed": 160,
+ "links": 203,
  "untraced_requirements": [],
  "unverified_requirements": [],
  "orphan_tests": [],
@@ -40,6 +40,7 @@
    "tests/test_scenarios.py::test_aging_and_healing_over_doip"
   ],
   "SYS-006": [
+   "tests/test_description.py::test_description_rejects_undefined_snapshot_did",
    "tests/test_dtc.py::test_snapshot_first_and_latest",
    "tests/test_scenarios.py::test_cell_overvoltage_seen_over_doip",
    "tests/test_uds_services.py::test_read_snapshot_record"
@@ -68,11 +69,15 @@
   "SYS-011": [
    "tests/test_scenarios.py::test_wrong_key_nrc_forwarded",
    "tests/test_uds_services.py::test_security_invalid_key_attempts_and_delay",
+   "tests/test_uds_services.py::test_security_send_key_format_errors",
    "tests/test_uds_services.py::test_security_sequence_and_session_errors",
    "tests/test_uds_services.py::test_security_unlock_with_demo_key",
    "tests/test_uds_services.py::test_session_change_relocks_security"
   ],
   "SYS-012": [
+   "tests/test_description.py::test_bytes_and_array_codecs_check_length",
+   "tests/test_description.py::test_description_rejects_duplicate_did",
+   "tests/test_description.py::test_description_rejects_undefined_snapshot_did",
    "tests/test_description.py::test_description_tables_loaded",
    "tests/test_description.py::test_did_codec_clamps_and_checks_length",
    "tests/test_description.py::test_did_codec_roundtrip[bms-16385-384.2]",
@@ -87,12 +92,14 @@
   ],
   "SYS-013": [
    "tests/test_scenarios.py::test_uds_write_of_calibration_limit",
+   "tests/test_uds_services.py::test_write_and_read_back_bytes_did",
    "tests/test_uds_services.py::test_write_did_preconditions",
    "tests/test_uds_services.py::test_write_limit_changes_monitor"
   ],
   "SYS-014": [
    "tests/test_dtc.py::test_mask_queries",
-   "tests/test_uds_services.py::test_read_dtc_count_and_list"
+   "tests/test_uds_services.py::test_read_dtc_count_and_list",
+   "tests/test_uds_services.py::test_read_dtc_info_length_errors"
   ],
   "SYS-015": [
    "tests/test_scenarios.py::test_motor_overtemperature_over_doip",
@@ -114,24 +121,33 @@
   "SYS-018": [
    "tests/test_doip.py::test_suppressed_tester_present_is_not_lost_comm",
    "tests/test_uds_services.py::test_tester_present",
-   "tests/test_uds_services.py::test_tester_present_keeps_session_alive"
+   "tests/test_uds_services.py::test_tester_present_keeps_session_alive",
+   "tests/test_uds_services.py::test_tester_present_length_errors"
   ],
   "SYS-019": [
    "tests/test_doip.py::test_functional_request_fans_out",
+   "tests/test_uds_services.py::test_control_dtc_setting_subfunctions",
+   "tests/test_uds_services.py::test_ecu_reset_length_error_keeps_session",
    "tests/test_uds_services.py::test_functional_addressing_suppresses_nrcs",
+   "tests/test_uds_services.py::test_read_dtc_info_length_errors",
+   "tests/test_uds_services.py::test_security_send_key_format_errors",
    "tests/test_uds_services.py::test_session_control_bad_subfunction_and_length",
+   "tests/test_uds_services.py::test_tester_present_length_errors",
    "tests/test_uds_services.py::test_unsupported_service"
   ],
   "SYS-020": [
-   "tests/test_uds_services.py::test_ecu_reset"
+   "tests/test_uds_services.py::test_ecu_reset",
+   "tests/test_uds_services.py::test_ecu_reset_length_error_keeps_session"
   ],
   "SYS-021": [
    "tests/test_dtc.py::test_dtc_setting_off_freezes_status",
    "tests/test_uds_services.py::test_control_dtc_setting",
+   "tests/test_uds_services.py::test_control_dtc_setting_subfunctions",
    "tests/test_uds_services.py::test_dtc_setting_reenabled_on_default_session"
   ],
   "SYS-022": [
    "tests/test_doip.py::test_uds_over_doip_to_can_ecus",
+   "tests/test_isotp.py::test_flow_control_wait_then_continue",
    "tests/test_isotp.py::test_length_limits",
    "tests/test_isotp.py::test_multi_frame_roundtrip[300-0]",
    "tests/test_isotp.py::test_multi_frame_roundtrip[4095-32]",
@@ -146,7 +162,9 @@
   "SYS-023": [
    "tests/test_isotp.py::test_missing_consecutive_frame_times_out",
    "tests/test_isotp.py::test_missing_flow_control_times_out",
+   "tests/test_isotp.py::test_new_frame_interrupts_reception",
    "tests/test_isotp.py::test_overflow_flow_control_aborts_sender",
+   "tests/test_isotp.py::test_too_many_flow_control_waits_abort",
    "tests/test_isotp.py::test_wrong_sequence_number_aborts",
    "tests/test_scenarios.py::test_corrupted_can_frame_in_response"
   ],
@@ -198,17 +216,21 @@
   "SYS-030": [
    "tests/test_xcp.py::test_pyxcp_master_interoperability",
    "tests/test_xcp.py::test_short_upload_and_upload_measurements",
+   "tests/test_xcp.py::test_transfer_size_and_syntax_errors",
    "tests/test_xcp.py::test_upload_out_of_range"
   ],
   "SYS-031": [
    "tests/test_xcp.py::test_calibration_changes_dtc_threshold",
    "tests/test_xcp.py::test_download_outside_calibration_is_write_protected",
-   "tests/test_xcp.py::test_pyxcp_master_interoperability"
+   "tests/test_xcp.py::test_pyxcp_master_interoperability",
+   "tests/test_xcp.py::test_transfer_size_and_syntax_errors"
   ],
   "SYS-032": [
+   "tests/test_xcp.py::test_daq_configuration_errors",
    "tests/test_xcp.py::test_daq_prescaler",
    "tests/test_xcp.py::test_daq_processor_and_event_info",
    "tests/test_xcp.py::test_daq_rates",
+   "tests/test_xcp.py::test_daq_resolution_and_clock",
    "tests/test_xcp.py::test_daq_sequence_errors",
    "tests/test_xcp.py::test_first_pid_counts_odts_of_previous_lists"
   ],

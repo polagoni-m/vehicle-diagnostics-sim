@@ -1,6 +1,6 @@
 # Requirement trace matrix
 
-40 requirements (doorstop document `SYS`), 145 test cases, 181 requirement links. Requirements with all linked test cases passing: 40/40.
+40 requirements (doorstop document `SYS`), 160 test cases, 203 requirement links. Requirements with all linked test cases passing: 40/40.
 
 Untraced requirements: 0. Orphan test cases: 0. Unknown requirement IDs: 0. Failed test cases: 0.
 
@@ -11,33 +11,33 @@ Untraced requirements: 0. Orphan test cases: 0. Unknown requirement IDs: 0. Fail
 | SYS-003 | 1.3 | Pending and confirmed DTC | 4/4 | PASS |
 | SYS-004 | 1.4 | DTC aging | 4/4 | PASS |
 | SYS-005 | 1.5 | Warning indicator healing | 3/3 | PASS |
-| SYS-006 | 1.6 | Snapshot records | 3/3 | PASS |
+| SYS-006 | 1.6 | Snapshot records | 4/4 | PASS |
 | SYS-007 | 1.7 | Extended data records | 2/2 | PASS |
 | SYS-008 | 1.8 | Clear diagnostic information | 4/4 | PASS |
 | SYS-009 | 2.1 | Diagnostic session control | 5/5 | PASS |
 | SYS-010 | 2.2 | S3 session timeout | 2/2 | PASS |
-| SYS-011 | 2.3 | Security access | 5/5 | PASS |
-| SYS-012 | 2.4 | Read data by identifier | 11/11 | PASS |
-| SYS-013 | 2.5 | Write data by identifier | 3/3 | PASS |
-| SYS-014 | 2.6 | ReadDTCInformation count and list | 2/2 | PASS |
+| SYS-011 | 2.3 | Security access | 6/6 | PASS |
+| SYS-012 | 2.4 | Read data by identifier | 14/14 | PASS |
+| SYS-013 | 2.5 | Write data by identifier | 4/4 | PASS |
+| SYS-014 | 2.6 | ReadDTCInformation count and list | 3/3 | PASS |
 | SYS-015 | 2.7 | ReadDTCInformation snapshot and extended data | 4/4 | PASS |
 | SYS-016 | 2.8 | Routine control | 4/4 | PASS |
 | SYS-017 | 2.9 | Response pending | 3/3 | PASS |
-| SYS-018 | 2.10 | Tester present | 3/3 | PASS |
-| SYS-019 | 2.11 | General negative responses | 4/4 | PASS |
-| SYS-020 | 2.12 | ECU reset | 1/1 | PASS |
-| SYS-021 | 2.13 | Control DTC setting | 3/3 | PASS |
-| SYS-022 | 3.1 | ISO-TP segmentation | 11/11 | PASS |
-| SYS-023 | 3.2 | ISO-TP error handling | 5/5 | PASS |
+| SYS-018 | 2.10 | Tester present | 4/4 | PASS |
+| SYS-019 | 2.11 | General negative responses | 9/9 | PASS |
+| SYS-020 | 2.12 | ECU reset | 2/2 | PASS |
+| SYS-021 | 2.13 | Control DTC setting | 4/4 | PASS |
+| SYS-022 | 3.1 | ISO-TP segmentation | 12/12 | PASS |
+| SYS-023 | 3.2 | ISO-TP error handling | 7/7 | PASS |
 | SYS-024 | 4.1 | DoIP vehicle identification | 2/2 | PASS |
 | SYS-025 | 4.2 | DoIP routing activation | 4/4 | PASS |
 | SYS-026 | 4.3 | DoIP diagnostic message acknowledgement | 7/7 | PASS |
 | SYS-027 | 4.4 | DoIP alive check and inactivity | 4/4 | PASS |
 | SYS-028 | 4.5 | Gateway routing | 12/12 | PASS |
 | SYS-029 | 5.1 | XCP connection | 4/4 | PASS |
-| SYS-030 | 5.2 | XCP measurement upload | 3/3 | PASS |
-| SYS-031 | 5.3 | XCP calibration download | 3/3 | PASS |
-| SYS-032 | 5.4 | XCP DAQ | 5/5 | PASS |
+| SYS-030 | 5.2 | XCP measurement upload | 4/4 | PASS |
+| SYS-031 | 5.3 | XCP calibration download | 4/4 | PASS |
+| SYS-032 | 5.4 | XCP DAQ | 7/7 | PASS |
 | SYS-033 | 6.1 | LIN frame layer | 12/12 | PASS |
 | SYS-034 | 6.2 | LIN schedule, sleep and wakeup | 4/4 | PASS |
 | SYS-035 | 6.3 | LIN fault propagation | 3/3 | PASS |
@@ -96,6 +96,7 @@ warningIndicatorRequested shall be set with confirmation for DTCs configured to 
 
 On a testFailed rising edge the ECU shall store the DTC's configured snapshot DIDs: record 0x01 holds the first occurrence and is never overwritten until clear, record 0x02 holds the most recent occurrence.
 
+- `tests/test_description.py::test_description_rejects_undefined_snapshot_did`
 - `tests/test_dtc.py::test_snapshot_first_and_latest`
 - `tests/test_scenarios.py::test_cell_overvoltage_seen_over_doip`
 - `tests/test_uds_services.py::test_read_snapshot_record`
@@ -139,6 +140,7 @@ Service 0x27 shall implement seed/key level 0x01 with a documented demo key algo
 
 - `tests/test_scenarios.py::test_wrong_key_nrc_forwarded`
 - `tests/test_uds_services.py::test_security_invalid_key_attempts_and_delay`
+- `tests/test_uds_services.py::test_security_send_key_format_errors`
 - `tests/test_uds_services.py::test_security_sequence_and_session_errors`
 - `tests/test_uds_services.py::test_security_unlock_with_demo_key`
 - `tests/test_uds_services.py::test_session_change_relocks_security`
@@ -147,6 +149,9 @@ Service 0x27 shall implement seed/key level 0x01 with a documented demo key algo
 
 Service 0x22 shall return one or more DIDs from the diagnostic description in one response; an unknown DID returns NRC 0x31 and an odd request length returns NRC 0x13.
 
+- `tests/test_description.py::test_bytes_and_array_codecs_check_length`
+- `tests/test_description.py::test_description_rejects_duplicate_did`
+- `tests/test_description.py::test_description_rejects_undefined_snapshot_did`
 - `tests/test_description.py::test_description_tables_loaded`
 - `tests/test_description.py::test_did_codec_clamps_and_checks_length`
 - `tests/test_description.py::test_did_codec_roundtrip[bms-16385-384.2]`
@@ -164,6 +169,7 @@ Service 0x22 shall return one or more DIDs from the diagnostic description in on
 Service 0x2E shall only write writable DIDs in the extended session with the required security level unlocked: default session gives NRC 0x7F, locked security NRC 0x33, read-only or unknown DID NRC 0x31, wrong length NRC 0x13; a written value shall be read back by 0x22 and change ECU behaviour where the DID is a limit.
 
 - `tests/test_scenarios.py::test_uds_write_of_calibration_limit`
+- `tests/test_uds_services.py::test_write_and_read_back_bytes_did`
 - `tests/test_uds_services.py::test_write_did_preconditions`
 - `tests/test_uds_services.py::test_write_limit_changes_monitor`
 
@@ -173,6 +179,7 @@ Service 0x19 sub-functions 0x01 (number of DTCs by status mask, format 0x01) and
 
 - `tests/test_dtc.py::test_mask_queries`
 - `tests/test_uds_services.py::test_read_dtc_count_and_list`
+- `tests/test_uds_services.py::test_read_dtc_info_length_errors`
 
 ### SYS-015 ReadDTCInformation snapshot and extended data
 
@@ -207,14 +214,20 @@ Service 0x3E sub-function 0x00 shall answer 0x7E 0x00 and sub-function 0x80 (sup
 - `tests/test_doip.py::test_suppressed_tester_present_is_not_lost_comm`
 - `tests/test_uds_services.py::test_tester_present`
 - `tests/test_uds_services.py::test_tester_present_keeps_session_alive`
+- `tests/test_uds_services.py::test_tester_present_length_errors`
 
 ### SYS-019 General negative responses
 
 Unsupported services shall return NRC 0x11, unsupported sub-functions NRC 0x12 and malformed lengths NRC 0x13; for functionally addressed requests NRCs 0x11, 0x12, 0x31, 0x7E and 0x7F shall be suppressed.
 
 - `tests/test_doip.py::test_functional_request_fans_out`
+- `tests/test_uds_services.py::test_control_dtc_setting_subfunctions`
+- `tests/test_uds_services.py::test_ecu_reset_length_error_keeps_session`
 - `tests/test_uds_services.py::test_functional_addressing_suppresses_nrcs`
+- `tests/test_uds_services.py::test_read_dtc_info_length_errors`
+- `tests/test_uds_services.py::test_security_send_key_format_errors`
 - `tests/test_uds_services.py::test_session_control_bad_subfunction_and_length`
+- `tests/test_uds_services.py::test_tester_present_length_errors`
 - `tests/test_uds_services.py::test_unsupported_service`
 
 ### SYS-020 ECU reset
@@ -222,6 +235,7 @@ Unsupported services shall return NRC 0x11, unsupported sub-functions NRC 0x12 a
 Service 0x11 hard reset (0x01) shall answer 0x51 0x01 and return the ECU to the default session with security locked.
 
 - `tests/test_uds_services.py::test_ecu_reset`
+- `tests/test_uds_services.py::test_ecu_reset_length_error_keeps_session`
 
 ### SYS-021 Control DTC setting
 
@@ -229,6 +243,7 @@ Service 0x85 sub-function 0x02 (off) shall freeze DTC status updates while fault
 
 - `tests/test_dtc.py::test_dtc_setting_off_freezes_status`
 - `tests/test_uds_services.py::test_control_dtc_setting`
+- `tests/test_uds_services.py::test_control_dtc_setting_subfunctions`
 - `tests/test_uds_services.py::test_dtc_setting_reenabled_on_default_session`
 
 ### SYS-022 ISO-TP segmentation
@@ -236,6 +251,7 @@ Service 0x85 sub-function 0x02 (off) shall freeze DTC status updates while fault
 The ISO 15765-2 layer shall transfer single frames up to 7 bytes and multi-frame messages up to 4095 bytes with first frame, flow control (block size, STmin) and consecutive frames with a 4-bit sequence number.
 
 - `tests/test_doip.py::test_uds_over_doip_to_can_ecus`
+- `tests/test_isotp.py::test_flow_control_wait_then_continue`
 - `tests/test_isotp.py::test_length_limits`
 - `tests/test_isotp.py::test_multi_frame_roundtrip[300-0]`
 - `tests/test_isotp.py::test_multi_frame_roundtrip[4095-32]`
@@ -253,7 +269,9 @@ A consecutive frame with the wrong sequence number shall abort the reception wit
 
 - `tests/test_isotp.py::test_missing_consecutive_frame_times_out`
 - `tests/test_isotp.py::test_missing_flow_control_times_out`
+- `tests/test_isotp.py::test_new_frame_interrupts_reception`
 - `tests/test_isotp.py::test_overflow_flow_control_aborts_sender`
+- `tests/test_isotp.py::test_too_many_flow_control_waits_abort`
 - `tests/test_isotp.py::test_wrong_sequence_number_aborts`
 - `tests/test_scenarios.py::test_corrupted_can_frame_in_response`
 
@@ -326,6 +344,7 @@ SHORT_UPLOAD and SET_MTA/UPLOAD shall return the inverter's live measurement mem
 
 - `tests/test_xcp.py::test_pyxcp_master_interoperability`
 - `tests/test_xcp.py::test_short_upload_and_upload_measurements`
+- `tests/test_xcp.py::test_transfer_size_and_syntax_errors`
 - `tests/test_xcp.py::test_upload_out_of_range`
 
 ### SYS-031 XCP calibration download
@@ -335,14 +354,17 @@ DOWNLOAD into the calibration area shall change the inverter calibration (motor 
 - `tests/test_xcp.py::test_calibration_changes_dtc_threshold`
 - `tests/test_xcp.py::test_download_outside_calibration_is_write_protected`
 - `tests/test_xcp.py::test_pyxcp_master_interoperability`
+- `tests/test_xcp.py::test_transfer_size_and_syntax_errors`
 
 ### SYS-032 XCP DAQ
 
 The slave shall support dynamic DAQ configuration (FREE/ALLOC_DAQ, ALLOC_ODT, ALLOC_ODT_ENTRY, SET_DAQ_PTR, WRITE_DAQ, SET_DAQ_LIST_MODE, START_STOP_DAQ_LIST, START_STOP_SYNCH) and send timestamped DTOs on event channels of 10 ms and 100 ms; the median sample period measured by the master shall be within 10 % of nominal.
 
+- `tests/test_xcp.py::test_daq_configuration_errors`
 - `tests/test_xcp.py::test_daq_prescaler`
 - `tests/test_xcp.py::test_daq_processor_and_event_info`
 - `tests/test_xcp.py::test_daq_rates`
+- `tests/test_xcp.py::test_daq_resolution_and_clock`
 - `tests/test_xcp.py::test_daq_sequence_errors`
 - `tests/test_xcp.py::test_first_pid_counts_odts_of_previous_lists`
 

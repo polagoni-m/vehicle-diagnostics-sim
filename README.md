@@ -143,6 +143,9 @@ Host: Python 3.12.3, Linux, 12 logical CPUs. Simulation tick overruns during the
 
 <!-- RESULTS:END -->
 
+The EEC1 period is the mean over the run. EEC1 shares one send queue with the DM1 BAM packets, which go out
+60 ms apart, so single gaps vary around the 100 ms period.
+
 ## Docs
 
 - [Design notes](docs/DESIGN_NOTES.md): architecture walk-through, the equations the code uses, design choices and where each number comes from.
@@ -152,8 +155,9 @@ Host: Python 3.12.3, Linux, 12 logical CPUs. Simulation tick overruns during the
 - **One description file.** DID layouts, DTC parameters and routines live in YAML, so the
   server, the tester's decoder and the test expectations cannot drift apart. It is ODX-like in
   intent, not an ODX/PDX file.
-- **Fault memory modelled on counter-based debouncing** (as in AUTOSAR Dem): failing samples count
-  up, passing samples count down, and the status bits move only at the thresholds. Aging and
+- **Fault memory modelled on counter-based debouncing** (as in AUTOSAR Dem): consecutive failing
+  samples count up, consecutive passing samples count down, a change of direction restarts the count from
+  zero, and the status bits move only at the thresholds. Aging and
   healing are evaluated at the end of an operation cycle and only for cycles in which the
   monitor completed (`testNotCompletedThisOperationCycle` clear).
 - **Transport-independent UDS server.** The same server object serves ISO-TP, the gateway's
